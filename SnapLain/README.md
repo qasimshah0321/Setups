@@ -1,27 +1,36 @@
 # SnapLain for Windows
 
-**SnapLain** is a Windows screen-capture, screen-recording, video-editing and annotation tool.
+**SnapLain** is a Windows screen-capture, screen-recording, video-editing, annotation and meeting tool.
 Grab a region, a window, a whole scrolling page or the full screen, mark it up, record your screen with your voice
-and webcam, then trim and caption the video and share it — all from one small app that lives in the system tray.
+and webcam, then trim, speed up, crop and caption the video and share it, or start a live meeting with a link, all
+from one small app that lives in the system tray.
 
-Version **0.10.0** · Windows 10 or later (x64)
+Version **0.15.0** · Windows 10 or later (x64)
 
 ## Download
 
 | Package | Size | Best for |
 |---|---|---|
-| [SnapLain-Setup-0.10.0.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.10.0.exe) | ~6 MB | Most people. Installs for the current user without an admin prompt. Downloads the .NET 8 Desktop Runtime from Microsoft if the PC doesn't have it. |
-| [SnapLain-0.10.0-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.10.0-x64.msi) | ~56 MB | Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users. |
-| [SnapLain-Setup-0.10.0-Store.exe](https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-Setup-0.10.0-Store.exe) | ~50 MB | Microsoft Store (EXE submission) and silent installs. Self-contained (.NET included), installs for all users, no prerequisites. |
-| [SnapLain-0.10.0.msix](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.10.0.msix) | ~69 MB | Microsoft Store submission. This package is **unsigned** (the Store signs it), so Windows won't install it by double-clicking — use the .exe or .msi for normal installs. |
+| [SnapLain-Setup-0.15.0.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.15.0.exe) | ~7 MB | Most people. Installs for the current user without an admin prompt. Downloads the .NET 8 Desktop Runtime from Microsoft if the PC doesn't have it. |
+| [SnapLain-0.15.0-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0-x64.msi) | ~57 MB | Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users. |
+| [SnapLain-Setup-0.15.0-Store.exe](https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-Setup-0.15.0-Store.exe) | ~51 MB | Microsoft Store (EXE submission) and silent installs. Self-contained (.NET included), installs for all users, no prerequisites. |
+| [SnapLain-0.15.0.msix](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0.msix) | ~70 MB | Microsoft Store submission. This package is **unsigned** (the Store signs it), so Windows won't install it by double-clicking: use the .exe or .msi for normal installs. |
 
 SHA-256:
-- `SnapLain-Setup-0.10.0.exe`: `0A1E6EDAA5E898B625C3EA9846B11A43FEB3B05E0C6E9783555574A95CBA38E7`
-- `SnapLain-0.10.0-x64.msi`: `5C8A6488C7A2A7D0E3F39725F05926568BDDAE6A240FBDDA44AF6D6B69EEE0D5`
-- `SnapLain-Setup-0.10.0-Store.exe`: `E74AA39EDE2DEB82995F949A934CF3AB4CE8A5DADADF4448C8424A55652B0BBA`
-- `SnapLain-0.10.0.msix`: `B92C776C0079A14AB529EF08542BEB1349228653E6060BD19FB2F5CBEBF97988`
+- `SnapLain-Setup-0.15.0.exe`: `B7EAF652F7093C3C1018E234D6D176F510A691488DD0AFA2B8E7345B6F6CA892`
+- `SnapLain-0.15.0-x64.msi`: `6ABB1D78BC8AF9B40053C7334D73561CEA663876BE57E7026EAB1EE19C57D3EE`
+- `SnapLain-Setup-0.15.0-Store.exe`: `9CAC99B5CD7DCF6F660B96D610E0885EB9E6FE73829880C17FEA2C7A600557FB`
+- `SnapLain-0.15.0.msix`: `37B0306CF8D491D9A4317434CEFD6CF4D3D1718D4B8693305A6AAA12E4F32324`
 
 > Previously called **Pixora** / **SnapIT**. Old `.pixora` and `.snapit` projects still open, and older captures stay in your history.
+
+### What's new in 0.15.0
+- **Capture the same area again** with one click, for before/after shots (or press **R** while choosing an area).
+- **After a capture**: open the editor, or just copy, keep or pin the screenshot (Settings).
+- **Show keyboard shortcuts** in recordings, for tutorials. Only shortcuts show, never plain typing.
+- **Camera-only** and **sound-only** recordings (sound saves an `.m4a`).
+- Video editor: **speed up** slow parts 2×, 4× or 8×; **crop** the picture and export at **1080p, 720p or 480p**; **Remove silences** cuts every long pause.
+- Meetings: a **personal meeting link** that stays the same, and **Schedule a meeting…** makes a calendar invitation.
 
 ### Microsoft Store submission (MSI/EXE app)
 
@@ -30,12 +39,12 @@ the Store validation may not follow):
 
 | Package | Package URL | Installer parameters |
 |---|---|---|
-| EXE | `https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-Setup-0.10.0-Store.exe` | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-` |
-| MSI | `https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-0.10.0-x64.msi` | none needed (MSI installs silently by itself) |
+| EXE | `https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-Setup-0.15.0-Store.exe` | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-` |
+| MSI | `https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-0.15.0-x64.msi` | none needed (MSI installs silently by itself) |
 
 - Architecture **x64**, language **English**.
 - Add or remove programs entry: name **SnapLain**, publisher **SnapLain**, so the app name and the publisher display name in Partner Center should match these.
-- Don't submit `SnapLain-Setup-0.10.0.exe` (the small one): when .NET is missing it downloads the runtime and asks for administrator approval separately, so it can't install fully silently.
+- Don't submit `SnapLain-Setup-0.15.0.exe` (the small one): when .NET is missing it downloads the runtime and asks for administrator approval separately, so it can't install fully silently.
 
 ### Install
 1. Download one of the packages above.
@@ -48,15 +57,15 @@ Uninstall from **Settings › Apps**. Your captures and settings are kept.
 
 ## Screenshots
 
-**Main window** — start a capture or recording, browse recent captures, change settings.
+**Main window**: start a capture, recording or meeting, browse recent captures, change settings.
 
 ![SnapLain main window](screenshots/Mainwindow.png)
 
-**Editor** — annotate with arrows, shapes, highlights, blur, numbered steps, text and more.
+**Editor**: annotate with arrows, shapes, highlights, blur, numbered steps, text and more.
 
 ![SnapLain editor](screenshots/editor.png)
 
-**Video editor** — text over a recording, timeline, trim and cut.
+**Video editor**: text, shapes and zooms over a recording, timeline, trim, cut and speed up.
 
 ![SnapLain video editor](screenshots/VideoEditor.png)
 
@@ -70,60 +79,52 @@ Uninstall from **Settings › Apps**. Your captures and settings are kept.
 
 ### Screen capture
 - **All-in-one capture**: the screen freezes; drag to select a region or click to grab the highlighted window.
-- **Fullscreen** capture across all monitors.
-- **Delayed capture**: wait 1, 2, 3, 5 or 10 seconds so you can open a menu first. A countdown badge shows in the corner without stealing focus and is left out of the shot; Esc cancels.
-- **Scrolling capture**: pick a scrolling area or window; SnapLain scrolls it and stitches one tall image. Sticky headers/footers are kept once and moving scrollbars are trimmed. Esc stops early.
-- **Copy text from the screen (OCR)**: drag over any text — even inside a picture or a paused video — and it goes to the clipboard. Works offline using the OCR engine built into Windows, in any language installed in Windows.
+- **Magnifier while selecting**: a loupe shows the pixels under the pointer with a crosshair, position and colour. Arrow keys nudge one pixel, **C** copies the colour.
+- **Capture the same area again**: the last area captured or recorded, straight away (or **R** while selecting).
+- **Fullscreen** capture across all monitors, and **delayed capture** (1–10 seconds) with a countdown that's left out of the shot.
+- **Scrolling capture**: SnapLain scrolls a page or window and stitches one tall image, keeping sticky headers once.
+- **Copy text from the screen (OCR)**: drag over any text, even in a picture or a paused video. Offline, using Windows' own OCR.
+- **Pin to screen**: keep a screenshot floating on top of every window to compare or copy from.
+- **After a capture**: open the editor, copy, just keep, or pin (Settings).
 - **Global shortcuts**: **Ctrl+Shift+X** to capture, **Ctrl+Alt+R** to record (both changeable).
-- Per-monitor DPI aware, so captures are in real physical pixels.
 
 ### Screen recording
-- Record an area, a window, or press **F** for the whole screen. A simple bar shows the area size, Full screen, mic/system-sound/camera status, **Record** (Enter) and **Cancel** (Esc).
-- Records **microphone** and **system sound**, mixed into one track, each with an on/off switch and a **live level meter**. Choose which microphone when several are connected.
-- Optional **3-second countdown**.
-- **Webcam bubble**: your camera in a rounded or circular bubble on the video — Small / Medium / Large, mirrored or not, choice of camera. Drag it anywhere and scroll to resize while recording; SnapLain remembers the spot. The camera is drawn into the video itself (sharp at any scaling).
-- Saves an **MP4** (H.264, 30 fps, with the mouse pointer, AAC audio), using the graphics card's encoder when available.
-- Small toolbar with timer, **Pause/Resume** and **Stop**; a red outline marks the area. Neither appears in the video, and the toolbar never takes focus from the app you're recording.
-- Stop from the toolbar, the tray menu or the shortcut. Graceful handling if a mic/camera is blocked or missing — recording carries on and a notification explains why.
+- Record an area, a window, or press **F** for the whole screen; or record the **camera only**, or **sound only**.
+- **Microphone** and **system sound**, each with a live level meter, and **background noise reduction** for your voice.
+- **30 or 60 fps** and a quality setting.
+- **Webcam bubble**: rounded or circle, three sizes, drag and resize while recording, with **background blur or replacement** (runs offline).
+- **Show clicks** (a ring at each click), **highlight the pointer**, and **show keyboard shortcuts** such as Ctrl + C.
+- **Draw on the screen** while recording: pen, arrow, box and highlighter.
+- Saves an **MP4** (H.264 with AAC sound) using the graphics card's encoder when available. Pause, resume and stop from a small toolbar that never appears in the video.
 
 ### Video editor
-- **Text over the video**: add text (T, or double-click on the video), drag it into place; set size, colour, bold, a background box or outline, and fade in/out.
-- **Timeline**: each text is a bar — drag to change when it shows, or drag its ends; edges snap to the playhead; exact times can be typed.
-- **Trim** start and end with the yellow handles, or **I** / **O** at the playhead.
-- **Cut out** sections in the middle (X); playback skips cuts so you see exactly what will be exported.
-- Play/pause (Space), frame stepping (← →), undo/redo; edits are kept between sessions.
-- **Export video** (Ctrl+E) to a new `…_edited.mp4` — the original is never changed. Faster than real time on the GPU, with progress and Cancel.
-- **Export GIF**: Small (480 px), Medium (800 px), Large (1280 px) or full size, looping, optimised to stay small.
+- **Text**, **arrows, boxes, highlights and blur** over the video, each a bar on the timeline.
+- **Zoom** in on any spot, or **Auto zoom** on your clicks.
+- **Captions** written from what's said (offline), also saved as an `.srt` on export.
+- **Trim**, **cut out** parts, **speed up** slow parts (2×, 4×, 8×) and **remove silences** automatically.
+- **Crop** the picture and export at **1080p, 720p or 480p**.
+- **Export video** (faster than real time on the GPU) or an animated **GIF**. The original recording is never changed.
+
+### Meetings
+- **Start a meeting** and send the link: people join from any browser with cameras, sound, screen sharing and chat.
+- **Personal meeting link** that stays the same, and **Schedule a meeting…** for a calendar invitation.
+- **Waiting room**, **mute everyone**, **lock the meeting**, and **record** the meeting to your PC.
+- Runs on **Daily (daily.co)** with your own account (free minutes each month); joining needs no account.
 
 ### Image editor
-- Tools: **Select/move, Arrow, Line, Rectangle, Ellipse, Highlight, Pen, Blur/pixelate, numbered Step, Text, Eraser, Crop** — each with a one-key shortcut. Hold Shift for 45° lines, squares and circles.
-- **Arrows & lines**: straight or curved, solid/dashed/dotted, filled or open heads in four sizes, on one or both ends.
-- **Shapes**: rectangle, rounded rectangle, ellipse, triangle, diamond — with outline and fill colours, opacity (10–100%) and thickness.
-- **Text** typed directly on the picture with font, size, bold and italic.
-- **Colours**: 8-colour palette, any colour via the Windows colour dialog, and an **eyedropper** to pick colours from the screenshot.
-- **Eraser** removes markup while the screenshot stays intact.
-- **Image menu**: rotate, flip, and resize (pixels or percent).
-- **Crop to clipboard** and **paste** pictures as movable pieces; **File › New** for a blank canvas.
-- **Copy text (OCR)** from the picture (Ctrl+Shift+C) — blurred areas stay unreadable.
-- Full undo/redo, zoom and fit, complete menu bar with keyboard shortcuts.
+- Tools: **Select/move, Arrow, Line, Rectangle, Ellipse, Highlight, Pen, Blur/pixelate, numbered Step, Text, Eraser, Crop**, each with a one-key shortcut.
+- Arrows straight or curved with several head styles; shapes with outline, fill and opacity; text with font, size, bold and italic.
+- Eyedropper, rotate, flip, resize, paste pictures as movable pieces, and copy text (OCR) from the picture.
+- Full undo/redo and zoom.
 
 ### Save, export & share
 - Every capture is **auto-saved** to `Pictures\SnapLain Screenshots` (or your chosen folder).
-- Save as an editable **`.snaplain` project**, export **PNG / JPEG / BMP / PDF** (long captures span several A4 pages), or copy to the clipboard.
-- **Share**: Print, **Email** (image attached in your default mail app), **WhatsApp** (Desktop or Web), or the Windows share panel.
-
-### Capture history
-- The main window lists captures and recordings newest first, with thumbnails, time, size and dimensions (or video length).
-- Double-click to open in the editor or play a recording; hover for Edit / Copy / Show in folder; **Edit video** for recordings.
+- Save as an editable **`.snaplain` project**, export **PNG / JPEG / BMP / PDF**, or copy to the clipboard.
+- **Share**: Print, Email, WhatsApp, or the Windows share panel.
 
 ### Runs in the background
-- Lives in the **system tray**: closing the window keeps shortcuts active. Right-click the tray icon for Capture, Scrolling, Copy text, Fullscreen, Delayed, Record screen, Settings and Exit.
-- Only one SnapLain runs at a time.
-- Optional **Start with Windows** (starts quietly in the tray).
-
-### Settings
-- Change shortcuts (conflicts with other apps are refused), delay length, recording sources and camera, and save location (with an offer to move existing captures).
-- **Automatic update check** once a day via GitHub's public releases API — nothing about you or your PC is sent. **Download and install** from the tray, or turn it off.
+- Lives in the **system tray**: closing the window keeps shortcuts active. Only one SnapLain runs at a time.
+- Optional **Start with Windows**, and an **automatic update check** once a day (turn it off in Settings).
 
 ---
 
