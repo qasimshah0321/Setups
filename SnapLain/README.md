@@ -32,20 +32,6 @@ SHA-256:
 - Video editor: **speed up** slow parts 2×, 4× or 8×; **crop** the picture and export at **1080p, 720p or 480p**; **Remove silences** cuts every long pause.
 - Meetings: a **personal meeting link** that stays the same, and **Schedule a meeting…** makes a calendar invitation.
 
-### Microsoft Store submission (MSI/EXE app)
-
-In Partner Center › Packages, use the **direct** links below (the `github.com/.../raw/...` links redirect, which
-the Store validation may not follow):
-
-| Package | Package URL | Installer parameters |
-|---|---|---|
-| EXE | `https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-Setup-0.15.0-Store.exe` | `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-` |
-| MSI | `https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-0.15.0-x64.msi` | none needed (MSI installs silently by itself) |
-
-- Architecture **x64**, language **English**.
-- Add or remove programs entry: name **SnapLain**, publisher **SnapLain**, so the app name and the publisher display name in Partner Center should match these.
-- Submit the `-Store` setup rather than `SnapLain-Setup-0.15.0.exe`: the Store one installs for all users without asking, which silent Store installs need.
-
 ### Install
 1. Download one of the packages above.
 2. Run it. If Windows SmartScreen shows "Windows protected your PC", click **More info › Run anyway**.
