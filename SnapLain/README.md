@@ -72,6 +72,8 @@ of capture; **Recent captures** below lists every screenshot and recording, newe
 - Closing the window keeps SnapLain in the tray, so the shortcuts keep working. **Right-click the tray icon** for
   every capture and recording command, and **Exit**.
 
+![The tray menu](screenshots/tray-menu.png)
+
 ### Capture a screenshot
 
 ![Choosing an area, with the magnifier](screenshots/capture-select.png)
@@ -88,6 +90,8 @@ else instead (copy it, just keep it, or pin it), change **Settings › After a c
 **Capture the same area again** (right-click **Capture**, or the tray menu) takes the last area at once, for
 before-and-after shots.
 
+![Right-click Capture: Capture the same area again](screenshots/repeat-menu.png)
+
 ### Mark it up in the editor
 
 ![The image editor](screenshots/editor.png)
@@ -102,6 +106,10 @@ before-and-after shots.
 
 Undo and redo with **Ctrl+Z** and **Ctrl+Y**. Saving as a `.snaplain` project keeps the markup editable.
 
+**Share** sends the picture on: pin it, print it, attach it to an email, send it in WhatsApp, or pick another app.
+
+![The Share menu in the editor](screenshots/editor-share.png)
+
 ### Pin a screenshot on top
 
 ![A chart pinned on top of the other windows](screenshots/pin.png)
@@ -113,13 +121,33 @@ Undo and redo with **Ctrl+Z** and **Ctrl+Y**. Saving as a `.snaplain` project ke
 
 ### Copy text, scrolling, full screen and delayed captures
 
-- **Copy text**: drag over any text on the screen, even inside a picture or a paused video, and it goes to the
-  clipboard. It's read offline by the text recognition built into Windows.
-- **Scrolling**: drag over the part that scrolls (or click a window). SnapLain scrolls it and stitches one tall
-  image; press **Esc** to stop early.
+#### Copy text
+
+![Dragging over text to copy it](screenshots/copy-text-select.png)
+
+1. Click **Copy text** (or use the tray menu).
+2. Drag over any text on the screen, even inside a picture or a paused video.
+3. The text goes to the clipboard and is shown in a window, so you can fix anything misread or copy just part of it.
+   It's read offline by the text recognition built into Windows.
+
+![The text that was read](screenshots/copy-text-result.png)
+
+#### Scrolling capture
+
+![Choosing the part that scrolls](screenshots/scrolling.png)
+
+1. Click **Scrolling**.
+2. Drag over the part that scrolls, or click a window.
+3. SnapLain scrolls it and stitches one tall image, then opens it in the editor. Press **Esc** to stop early.
+
+#### Full screen and delayed capture
+
+![The countdown in the corner](screenshots/countdown.png)
+
 - **Fullscreen** captures every monitor at once.
-- **In 3 s** waits before capturing, so you can open a menu first. A countdown shows in the corner and is left out
-  of the shot. Choose 1, 2, 3, 5 or 10 seconds in **Settings › Delayed capture**.
+- **In 3 s** waits before capturing, so you can open a menu or hover over something first. A countdown shows in the
+  corner and is left out of the shot; **Esc** calls it off. Choose 1, 2, 3, 5 or 10 seconds in
+  **Settings › Delayed capture**.
 
 ### Record your screen
 
@@ -166,21 +194,48 @@ private.
 - **Right-click Record** (or use the tray) for **Record the camera only**, a video of just you, or **Record sound
   only**, which saves the microphone and/or the computer's sound as an `.m4a`.
 
+![Right-click Record: camera only or sound only](screenshots/record-menu.png)
+
 ### Edit a recording
 
 ![The video editor](screenshots/VideoEditor.png)
 
 Click **Edit video** on a recording in Recent captures.
 
-- **Add text** (T, or double-click the video), then drag it into place. Its bar on the timeline sets when it shows.
-- **Arrow**, **Box**, **Highlight** and **Blur** point at things or hide them; drag on the video to draw.
-- **Zoom** (Z) zooms in from the playhead; drag the box on the video to choose the spot. **Auto zoom** follows
-  your clicks.
-- **Trim** with the yellow handles at the ends of the video track, or **I** and **O** at the playhead.
-  **Cut out** (X) removes a part in the middle; **Del** puts it back.
+#### Text, arrows, boxes and blur
+
+![Text and an arrow on the video, with blur over the notes](screenshots/video-text.png)
+
+1. Press **Add text** (T), or double-click the video, and type. Drag the text to place it; the side panel sets its
+   size, colour, background box, bold and fade.
+2. **Arrow**, **Box** and **Highlight** point things out, and **Blur** hides something private: pick one and drag on
+   the video.
+3. Each one gets a bar on the timeline: drag the bar, or its ends, to choose when it shows.
+
+#### Zoom in
+
+![A zoom on the chart, with its bar on the timeline](screenshots/video-zoom.png)
+
+1. Move the playhead and press **Zoom** (Z).
+2. Drag the box on the video onto the part to show up close, and set **How close** in the side panel.
+3. Drag the green bar's ends on the timeline to change when it zooms. **Auto zoom** adds one for every click made
+   while recording. **Del** removes the selected zoom.
+
+#### Trim and cut out
+
+![Trimmed ends and a cut in the middle](screenshots/video-trim-cut.png)
+
+- **Trim** the start and end by dragging the yellow handles at the ends of the video track, or press **I** and **O**
+  at the playhead. The grey parts are left out.
+- **Cut out** (X) removes a part in the middle, shown in red: drag its ends to fit. **Del** puts it back.
 - **Space** plays and pauses; **Ctrl+Z** undoes. Edits are kept, so you can close and come back.
-- **Export video** (Ctrl+E) writes a new `…_edited.mp4`; the original is never changed. **Export GIF** makes an
-  animated GIF in four sizes.
+
+#### Export
+
+![The Export GIF sizes](screenshots/video-gif.png)
+
+- **Export video** (Ctrl+E) writes a new `…_edited.mp4`; the original recording is never changed.
+- **Export GIF** makes an animated GIF: small (480 px), medium (800 px), large (1280 px) or full size.
 
 ### Speed up slow parts and remove silences
 
@@ -191,6 +246,8 @@ Click **Edit video** on a recording in Recent captures.
   or 8×** in the side panel when it's selected.
 - **Remove silences** cuts out every pause of 2 seconds or more, keeping a moment either side so words aren't
   clipped. Each one is an ordinary cut you can drag or put back (Del), and Undo takes them all back.
+
+![Three pauses cut by Remove silences](screenshots/video-silences.png)
 
 ### Crop and resize a video
 
