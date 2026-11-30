@@ -11,13 +11,13 @@ Version **0.15.0** · Windows 10 or later (x64)
 
 | Package | Size | Best for |
 |---|---|---|
-| [SnapLain-Setup-0.15.0.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.15.0.exe) | ~7 MB | Most people. Installs for the current user without an admin prompt. Downloads the .NET 8 Desktop Runtime from Microsoft if the PC doesn't have it. |
+| [SnapLain-Setup-0.15.0.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.15.0.exe) | ~51 MB | Most people. Installs for the current user without an admin prompt. The .NET 8 runtime is included, so nothing else is downloaded. |
 | [SnapLain-0.15.0-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0-x64.msi) | ~57 MB | Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users. |
 | [SnapLain-Setup-0.15.0-Store.exe](https://raw.githubusercontent.com/qasimshah0321/Setups/main/SnapLain/SnapLain-Setup-0.15.0-Store.exe) | ~51 MB | Microsoft Store (EXE submission) and silent installs. Self-contained (.NET included), installs for all users, no prerequisites. |
 | [SnapLain-0.15.0.msix](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0.msix) | ~70 MB | Microsoft Store submission. This package is **unsigned** (the Store signs it), so Windows won't install it by double-clicking: use the .exe or .msi for normal installs. |
 
 SHA-256:
-- `SnapLain-Setup-0.15.0.exe`: `B7EAF652F7093C3C1018E234D6D176F510A691488DD0AFA2B8E7345B6F6CA892`
+- `SnapLain-Setup-0.15.0.exe`: `8BF8CBCCB7E8B7A2C6FC7817E5F16782E2F807324B85CA573B8A561C51738A04`
 - `SnapLain-0.15.0-x64.msi`: `6ABB1D78BC8AF9B40053C7334D73561CEA663876BE57E7026EAB1EE19C57D3EE`
 - `SnapLain-Setup-0.15.0-Store.exe`: `9CAC99B5CD7DCF6F660B96D610E0885EB9E6FE73829880C17FEA2C7A600557FB`
 - `SnapLain-0.15.0.msix`: `37B0306CF8D491D9A4317434CEFD6CF4D3D1718D4B8693305A6AAA12E4F32324`
@@ -44,7 +44,7 @@ the Store validation may not follow):
 
 - Architecture **x64**, language **English**.
 - Add or remove programs entry: name **SnapLain**, publisher **SnapLain**, so the app name and the publisher display name in Partner Center should match these.
-- Don't submit `SnapLain-Setup-0.15.0.exe` (the small one): when .NET is missing it downloads the runtime and asks for administrator approval separately, so it can't install fully silently.
+- Submit the `-Store` setup rather than `SnapLain-Setup-0.15.0.exe`: the Store one installs for all users without asking, which silent Store installs need.
 
 ### Install
 1. Download one of the packages above.
@@ -130,4 +130,4 @@ Uninstall from **Settings › Apps**. Your captures and settings are kept.
 
 ## Requirements
 - Windows 10 or Windows 11, 64-bit
-- .NET 8 Desktop Runtime (installed automatically by the setup .exe; already included in the .msi)
+- Nothing else: the .NET 8 runtime is included in every package
