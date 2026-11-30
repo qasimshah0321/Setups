@@ -57,19 +57,19 @@ Uninstall from **Settings › Apps**. Your captures and settings are kept.
 
 ## Screenshots
 
-**Main window**: start a capture, recording or meeting, browse recent captures, change settings.
+**Main window**: capture, copy text, pin, record or start a meeting, and browse recent captures and recordings.
 
 ![SnapLain main window](screenshots/Mainwindow.png)
 
-**Editor**: annotate with arrows, shapes, highlights, blur, numbered steps, text and more.
+**Editor**: annotate with arrows, shapes, numbered steps, text, highlights, blur and more.
 
 ![SnapLain editor](screenshots/editor.png)
 
-**Video editor**: text, shapes and zooms over a recording, timeline, trim, cut and speed up.
+**Video editor**: text, arrows and boxes over a recording, a zoom, a section sped up 4× and a cut pause, each on the timeline.
 
 ![SnapLain video editor](screenshots/VideoEditor.png)
 
-**Camera bubble in recordings**
+**Camera bubble in recordings**: your webcam drawn into the video, ready to edit.
 
 ![Screen recording with the camera bubble](screenshots/CamRecoding.png)
 
