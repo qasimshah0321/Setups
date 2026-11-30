@@ -41,76 +41,221 @@ Uninstall from **Settings › Apps**. Your captures and settings are kept.
 
 ---
 
-## Screenshots
+## How to use SnapLain
 
-**Main window**: capture, copy text, pin, record or start a meeting, and browse recent captures and recordings.
+- [The main window](#the-main-window)
+- [Capture a screenshot](#capture-a-screenshot)
+- [Mark it up in the editor](#mark-it-up-in-the-editor)
+- [Pin a screenshot on top](#pin-a-screenshot-on-top)
+- [Copy text, scrolling, full screen and delayed captures](#copy-text-scrolling-full-screen-and-delayed-captures)
+- [Record your screen](#record-your-screen)
+- [While recording: draw, pause and stop](#while-recording-draw-pause-and-stop)
+- [Show keyboard shortcuts in a recording](#show-keyboard-shortcuts-in-a-recording)
+- [Camera, camera-only and sound-only recordings](#camera-camera-only-and-sound-only-recordings)
+- [Edit a recording](#edit-a-recording)
+- [Speed up slow parts and remove silences](#speed-up-slow-parts-and-remove-silences)
+- [Crop and resize a video](#crop-and-resize-a-video)
+- [Add captions](#add-captions)
+- [Meetings](#meetings)
+- [Schedule a meeting](#schedule-a-meeting)
+- [Settings](#settings)
+
+### The main window
 
 ![SnapLain main window](screenshots/Mainwindow.png)
 
-**Editor**: annotate with arrows, shapes, numbered steps, text, highlights, blur and more.
+Open SnapLain from the Start menu, or click its icon in the system tray. The cards along the top start each kind
+of capture; **Recent captures** below lists every screenshot and recording, newest first.
 
-![SnapLain editor](screenshots/editor.png)
+- **Double-click** a capture to open it in the editor, or to play a recording.
+- Hover over one for **Edit**, **Copy**, **Pin** and **Show in folder**; recordings also have **Edit video**.
+- Closing the window keeps SnapLain in the tray, so the shortcuts keep working. **Right-click the tray icon** for
+  every capture and recording command, and **Exit**.
 
-**Video editor**: text, arrows and boxes over a recording, a zoom, a section sped up 4× and a cut pause, each on the timeline.
+### Capture a screenshot
 
-![SnapLain video editor](screenshots/VideoEditor.png)
+![Choosing an area, with the magnifier](screenshots/capture-select.png)
 
-**Camera bubble in recordings**: your webcam drawn into the video, ready to edit.
+1. Click **Capture**, or press **Ctrl+Shift+X** anywhere in Windows.
+2. The screen freezes. **Drag** around the part you want, or **click** a window to take all of it.
+3. The **magnifier** beside the pointer shows the pixels under it, the size of the area while you drag, and the
+   colour. Arrow keys move the pointer one pixel (Shift: ten), **C** copies the colour, **M** hides the magnifier.
+4. **R** takes the same area as last time; **Esc** or a right-click cancels.
 
-![Screen recording with the camera bubble](screenshots/CamRecoding.png)
+The screenshot opens in the editor and is saved to `Pictures\SnapLain Screenshots` straight away. To do something
+else instead (copy it, just keep it, or pin it), change **Settings › After a capture**.
 
----
+**Capture the same area again** (right-click **Capture**, or the tray menu) takes the last area at once, for
+before-and-after shots.
 
-## Features
+### Mark it up in the editor
 
-### Screen capture
-- **All-in-one capture**: the screen freezes; drag to select a region or click to grab the highlighted window.
-- **Magnifier while selecting**: a loupe shows the pixels under the pointer with a crosshair, position and colour. Arrow keys nudge one pixel, **C** copies the colour.
-- **Capture the same area again**: the last area captured or recorded, straight away (or **R** while selecting).
-- **Fullscreen** capture across all monitors, and **delayed capture** (1–10 seconds) with a countdown that's left out of the shot.
-- **Scrolling capture**: SnapLain scrolls a page or window and stitches one tall image, keeping sticky headers once.
-- **Copy text from the screen (OCR)**: drag over any text, even in a picture or a paused video. Offline, using Windows' own OCR.
-- **Pin to screen**: keep a screenshot floating on top of every window to compare or copy from.
-- **After a capture**: open the editor, copy, just keep, or pin (Settings).
-- **Global shortcuts**: **Ctrl+Shift+X** to capture, **Ctrl+Alt+R** to record (both changeable).
+![The image editor](screenshots/editor.png)
 
-### Screen recording
-- Record an area, a window, or press **F** for the whole screen; or record the **camera only**, or **sound only**.
-- **Microphone** and **system sound**, each with a live level meter, and **background noise reduction** for your voice.
-- **30 or 60 fps** and a quality setting.
-- **Webcam bubble**: rounded or circle, three sizes, drag and resize while recording, with **background blur or replacement** (runs offline).
-- **Show clicks** (a ring at each click), **highlight the pointer**, and **show keyboard shortcuts** such as Ctrl + C.
-- **Draw on the screen** while recording: pen, arrow, box and highlighter.
-- Saves an **MP4** (H.264 with AAC sound) using the graphics card's encoder when available. Pause, resume and stop from a small toolbar that never appears in the video.
+1. Pick a tool on the left (each has a one-key shortcut): **Arrow**, **Line**, **Rect**, **Ellipse**,
+   **Highlight**, **Pen**, **Blur**, numbered **Step**, **Text**, **Eraser** or **Crop**.
+2. Choose the colour and thickness along the top, then drag on the picture. Hold **Shift** for straight lines,
+   squares and circles.
+3. **Select** moves or reshapes anything you drew; the **Eraser** removes markup and leaves the screenshot alone.
+4. **Copy** puts the result on the clipboard; **Save**, **Export** (PNG, JPEG, BMP or PDF) and **Share** (print,
+   email, WhatsApp, the Windows share panel) are next to it. **Edit › Copy text** reads the text in the picture.
 
-### Video editor
-- **Text**, **arrows, boxes, highlights and blur** over the video, each a bar on the timeline.
-- **Zoom** in on any spot, or **Auto zoom** on your clicks.
-- **Captions** written from what's said (offline), also saved as an `.srt` on export.
-- **Trim**, **cut out** parts, **speed up** slow parts (2×, 4×, 8×) and **remove silences** automatically.
-- **Crop** the picture and export at **1080p, 720p or 480p**.
-- **Export video** (faster than real time on the GPU) or an animated **GIF**. The original recording is never changed.
+Undo and redo with **Ctrl+Z** and **Ctrl+Y**. Saving as a `.snaplain` project keeps the markup editable.
+
+### Pin a screenshot on top
+
+![A chart pinned on top of the other windows](screenshots/pin.png)
+
+1. Click **Pin** and drag the area to pin (or use **Pin** in the editor or on a recent capture).
+2. It stays floating **on top of every window**, at its real size, to compare or copy from.
+3. **Drag** to move it, **scroll** to zoom, **Ctrl+scroll** to see through it, **double-click** to edit it.
+   **Esc** or a middle-click closes it; right-click for copy, save and more.
+
+### Copy text, scrolling, full screen and delayed captures
+
+- **Copy text**: drag over any text on the screen, even inside a picture or a paused video, and it goes to the
+  clipboard. It's read offline by the text recognition built into Windows.
+- **Scrolling**: drag over the part that scrolls (or click a window). SnapLain scrolls it and stitches one tall
+  image; press **Esc** to stop early.
+- **Fullscreen** captures every monitor at once.
+- **In 3 s** waits before capturing, so you can open a menu first. A countdown shows in the corner and is left out
+  of the shot. Choose 1, 2, 3, 5 or 10 seconds in **Settings › Delayed capture**.
+
+### Record your screen
+
+![Choosing the area to record](screenshots/record-area.png)
+
+1. Click **Record**, or press **Ctrl+Alt+R** anywhere.
+2. **Drag** the area to record, **click** a window, or press **F** for the whole screen. Drag again to change it.
+3. The bar below the area shows its size and whether the microphone, system sound and camera are on (switch them
+   in **Settings › Screen recording**).
+4. Press **Record** (or **Enter**). A 3-second countdown gives you time to get ready.
+
+The video is saved as an MP4 in your captures folder and appears in Recent captures.
+
+### While recording: draw, pause and stop
+
+![Recording, with an arrow drawn on the screen](screenshots/recording.png)
+
+- A **red outline** marks the area and a small **toolbar** sits below it. Neither appears in the video, and the
+  toolbar never takes the focus from the app you're recording.
+- Press the **pen** to draw on the screen with a **pen**, **arrow**, **box** or **highlighter** in five colours.
+  Drawings fade after 3 seconds, or tick **Keep** to keep them until **Clear**. Right-click goes back to using your
+  apps.
+- **Pause** and **Stop** are on the toolbar. Stop also works from the tray menu or **Ctrl+Alt+R** again.
+- With **Show clicks** on (Settings), a ring spreads from every click; **Highlight the pointer** puts a soft
+  yellow circle behind it.
+
+### Show keyboard shortcuts in a recording
+
+![A shortcut shown at the bottom of a recording](screenshots/keystrokes.png)
+
+Turn on **Settings › Screen recording › Show keyboard shortcuts**. While you record, shortcuts such as
+**Ctrl + C** or **Alt + Tab** and keys like **Enter**, **Esc** or **F5** appear at the bottom of the video, and
+pressing the same one again counts up (×2, ×3). **Plain typing never shows**, so passwords and messages stay
+private.
+
+### Camera, camera-only and sound-only recordings
+
+![A recording with the camera bubble, in the video editor](screenshots/CamRecoding.png)
+
+- Turn on **Settings › Screen recording › Camera** to put your webcam in a **bubble** on the video: rounded or a
+  circle, three sizes, mirrored or not, with a **blurred or replaced background**.
+- The bubble appears when you press Record: **drag it** anywhere and **scroll** on it to resize. SnapLain remembers
+  the spot. **Right-click** it to try backgrounds before recording starts.
+- **Right-click Record** (or use the tray) for **Record the camera only**, a video of just you, or **Record sound
+  only**, which saves the microphone and/or the computer's sound as an `.m4a`.
+
+### Edit a recording
+
+![The video editor](screenshots/VideoEditor.png)
+
+Click **Edit video** on a recording in Recent captures.
+
+- **Add text** (T, or double-click the video), then drag it into place. Its bar on the timeline sets when it shows.
+- **Arrow**, **Box**, **Highlight** and **Blur** point at things or hide them; drag on the video to draw.
+- **Zoom** (Z) zooms in from the playhead; drag the box on the video to choose the spot. **Auto zoom** follows
+  your clicks.
+- **Trim** with the yellow handles at the ends of the video track, or **I** and **O** at the playhead.
+  **Cut out** (X) removes a part in the middle; **Del** puts it back.
+- **Space** plays and pauses; **Ctrl+Z** undoes. Edits are kept, so you can close and come back.
+- **Export video** (Ctrl+E) writes a new `…_edited.mp4`; the original is never changed. **Export GIF** makes an
+  animated GIF in four sizes.
+
+### Speed up slow parts and remove silences
+
+![A section sped up 4× on the timeline](screenshots/video-speed.png)
+
+- Put the playhead where something slow starts (an install, a page loading) and press **Speed up** (S). That part
+  plays **4×** as fast, without sound, shown in blue on the video track. Drag its ends to fit, and choose **2×, 4×
+  or 8×** in the side panel when it's selected.
+- **Remove silences** cuts out every pause of 2 seconds or more, keeping a moment either side so words aren't
+  clipped. Each one is an ordinary cut you can drag or put back (Del), and Undo takes them all back.
+
+### Crop and resize a video
+
+![Choosing the part of the picture to keep](screenshots/video-crop.png)
+
+1. Under **Frame and size**, press **Crop** (C) and drag on the video around the part to keep. Drag inside the
+   frame to move it; press **Enter** or **Done** when it's right.
+2. Choose **1080p**, **720p** or **480p** next to it to export smaller, or keep **Full size**.
+
+Both apply to the exported video and the GIF.
+
+### Add captions
+
+![Captions along the bottom of the video](screenshots/video-captions.png)
+
+Press **Add captions**. SnapLain writes down what's said with Windows' own speech recognition (offline: nothing
+leaves the PC) and adds short timed captions along the bottom, on their own lane of the timeline. Click one to
+correct it. Exporting also saves them beside the video as a subtitles file (`.srt`).
 
 ### Meetings
-- **Start a meeting** and send the link: people join from any browser with cameras, sound, screen sharing and chat.
-- **Personal meeting link** that stays the same, and **Schedule a meeting…** for a calendar invitation.
-- **Waiting room**, **mute everyone**, **lock the meeting**, and **record** the meeting to your PC.
-- Runs on **Daily (daily.co)** with your own account (free minutes each month); joining needs no account.
 
-### Image editor
-- Tools: **Select/move, Arrow, Line, Rectangle, Ellipse, Highlight, Pen, Blur/pixelate, numbered Step, Text, Eraser, Crop**, each with a one-key shortcut.
-- Arrows straight or curved with several head styles; shapes with outline, fill and opacity; text with font, size, bold and italic.
-- Eyedropper, rotate, flip, resize, paste pictures as movable pieces, and copy text (OCR) from the picture.
-- Full undo/redo and zoom.
+![The Meeting menu](screenshots/meeting-menu.png)
 
-### Save, export & share
-- Every capture is **auto-saved** to `Pictures\SnapLain Screenshots` (or your chosen folder).
-- Save as an editable **`.snaplain` project**, export **PNG / JPEG / BMP / PDF**, or copy to the clipboard.
-- **Share**: Print, Email, WhatsApp, or the Windows share panel.
+Meetings run on **Daily (daily.co)** with your own free account. Once, sign up at dashboard.daily.co, copy your API
+key and paste it in **Settings › Meetings**. People you invite need no account: they join from any browser.
 
-### Runs in the background
-- Lives in the **system tray**: closing the window keeps shortcuts active. Only one SnapLain runs at a time.
-- Optional **Start with Windows**, and an **automatic update check** once a day (turn it off in Settings).
+- **Meeting › Start a meeting** makes a room and copies its **invite link**: paste it to anyone.
+- **Start my personal meeting** opens your own room, with the **same link every time**, for an email signature
+  or "call me".
+- **Join with a link…** joins a meeting someone sent you.
+- In the meeting: cameras, **screen sharing**, **chat** and **record** (saved to your PC). With **People ask to
+  join** on, you let each person in from a waiting room; the host can also **mute everyone** and **lock** it.
+
+### Schedule a meeting
+
+![Schedule a meeting](screenshots/schedule.png)
+
+1. **Meeting › Schedule a meeting…**
+2. Give it a title, and pick the **day**, the **time** and how **long**.
+3. **Make invitation** creates a calendar invitation with your personal link, opens it in your calendar app to send,
+   and copies its text to paste in a chat. At the time, start your personal meeting.
+
+### Settings
+
+Open the **Settings** tab in the main window.
+
+![Screen recording settings](screenshots/settings-recording.png)
+
+**Screen recording**: microphone and system sound (each with a level meter), the camera bubble, the countdown,
+**Show clicks**, **Highlight the pointer**, **Show keyboard shortcuts**, and **30 or 60 fps** with the quality.
+
+![After a capture and delayed capture](screenshots/settings-capture.png)
+
+**After a capture**: open the editor each time, or skip it and **copy**, **just keep** or **pin** the screenshot.
+**Delayed capture** sets how long **In 3 s** waits.
+
+![Meeting settings](screenshots/settings-meetings.png)
+
+**Meetings**: your Daily API key (kept encrypted on the PC), your **personal meeting link** (**Copy** or **New
+link**), and **People ask to join**.
+
+![Keyboard shortcut settings](screenshots/settings-shortcuts.png)
+
+**Keyboard shortcuts**: click a box and press the new shortcut. Also in Settings: the captures folder, **Start
+with Windows**, and the daily **update check**.
 
 ---
 
