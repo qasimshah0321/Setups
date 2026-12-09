@@ -3,9 +3,9 @@
 **DeftSQL** is a productivity extension for **SQL Server Management Studio 22**. It helps you write,
 format, check, refactor and navigate T-SQL faster, right inside the SSMS query editor.
 
-**Download:** [DeftSQL.vsix](https://github.com/qasimshah0321/Setups/raw/main/DeftSQL/DeftSQL.vsix) (version 2.10.0)
+**Download:** [DeftSQL.vsix](https://github.com/qasimshah0321/Setups/raw/main/DeftSQL/DeftSQL.vsix) (version 2.10.1)
 
-SHA-256: `B25A641B22055D0A2098890802C1D559A11426837E35BD9B2FBF08B6076F7EE6`
+SHA-256: `55513E86941D2862352CDD85E6754C5733EA13FCBD2F17F3FA9C0BDDF7B1D011`
 
 **Product guide:** [DeftSQL-Product-Guide.docx](https://github.com/qasimshah0321/Setups/raw/main/DeftSQL/DeftSQL-Product-Guide.docx) (Word, every feature with its menu path and screenshots)
 
@@ -346,6 +346,11 @@ The same commands are under **Extensions ▸ DeftSQL ▸ Results Grid**, the edi
 ---
 
 ## Version history
+
+### 2.10.1 (9 December 2026): column suggestions after a lowercase table name
+- `select * from cont where ` now lists the columns of a table stored as `CONT`. A space ends the word being typed
+  and closes the open suggestion list, so the next list (columns after `WHERE`) opens whatever the name's case.
+  Lists for multi-word keywords such as `GROUP BY` and `ORDER BY` stay open across the space.
 
 ### 2.10.0 (17 November 2026): function argument completion
 - **Tab after a built-in function and a column** fills in the arguments for the column's type:
