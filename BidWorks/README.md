@@ -14,6 +14,12 @@ The UI is built from the Google Stitch project "Bidding Marketplace Platform" (2
 | Orders & Payments | Activity (Orders / My Ads / My Bids / Chats), Order Detail, Checkout, Payment Successful, Escrow Status |
 | Chat & Account | Chat Thread, Multi-select delete, Account, Edit Profile, My Reviews, Notifications, Payout Setup |
 
+## Download
+
+**[BidWorks-1.0.0.apk](BidWorks-1.0.0.apk)** (Android, 51.6 MB): copy it to an Android phone and open it to install. Android asks you to allow installs from that source the first time.
+
+This build is signed with Flutter's debug key, so it is for testing and sideloading, not for the Play Store.
+
 ## Run
 
 Requires Flutter 3.47 or later.
