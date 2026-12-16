@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity — BidWorks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#5B21B6',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F6F8FB',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#1E3A8A',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#1B347D',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#BFDBFE',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#4C1D95',
+        'dark-tertiary-container': '#5B21B6',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1B',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header & Segmented Tabs -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Activity</h1>
+        <button id="empty-toggle-btn" type="button" onclick="toggleEmptyDemo()" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+          Preview empty
+        </button>
+      </div>
+
+      <!-- Segmented Tabs: Orders, My Ads, My Bids, Chats -->
+      <div role="tablist" aria-label="Activity sections" class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+        <button role="tab" aria-selected="true" onclick="switchTab(&#39;orders&#39;, this)" class="seg-tab py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors">Orders</button>
+        <button role="tab" aria-selected="false" onclick="switchTab(&#39;ads&#39;, this)" class="seg-tab py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors">My Ads</button>
+        <button role="tab" aria-selected="false" onclick="switchTab(&#39;bids&#39;, this)" class="seg-tab py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors">My Bids</button>
+        <button role="tab" aria-selected="false" onclick="switchTab(&#39;chats&#39;, this)" class="seg-tab py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors">Chats</button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- ORDERS TAB (Default Visible) -->
+      <section id="tab-orders" class="tab-panel flex flex-col gap-gutter-md">
+        <!-- Order 1: Active -->
+        <a href="../order-detail/OrderDetail.html" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex gap-gutter-md shadow-sm hover:border-light-primary transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDCYx3Pps8swQabb67cfhIIf2gMRPPgYd2QS7jGOD9LtG4rVFsC3hgUjIhEymmtzjFRz_vm843cgJpQsXl7AQOR8R3Ry4mW_XH7Qjs6Za17Y6lt4QS8v0l8zCYKmGA-WTcgiXpkXfTagvBG-sRlBc1yCmKCL_Or76u8qFP9m2zfYhzOThRWZKVXBBsfnYq3YUq1MNF5h6Hs6uXCL_CkN8ke6TuYeIWfWkPGmdh2jJs2eJKhPI_Q5W4ScYAmmEJsw" alt="2022 Vespa Primavera 150" class="w-20 h-20 rounded object-cover shrink-0 bg-light-surface-container">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">2022 Vespa Primavera 150</h2>
+              <span class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Active</span>
+            </div>
+            <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$3,500</span>
+            <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+              <span class="truncate">Buyer: Marcus Chen</span>
+              <span class="shrink-0 tabular-nums">Dec 15, 2026</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Order 2: Completed -->
+        <a href="../order-detail/OrderDetail.html" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex gap-gutter-md shadow-sm hover:border-light-primary transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCenrwMEleoEGLIInosLaM7rSzDSrwtpQ_G69-BXhS7x4dRqKURjS13EngtIYmVT6DQLGnhMRxuAXyFinW3QwzweT0JsujwkJ4Kfobg_L_MNMv81ex9-NXA8jhlenb-mkiHMN1kkp-3m0KTy5zCyvv73fz38A7Yky0HB4NuqsgaeC6e4y4emglGK16Eegxe3A1mAUNtR7IkUuHbXP8G8aE1qHJgWkv5pS4q5_NWNESTrEPzManyfmEkiBfYOOz5SJA" alt="Fujifilm X-T5 + 23mm f/1.4" class="w-20 h-20 rounded object-cover shrink-0 bg-light-surface-container">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Fujifilm X-T5 + 23mm f/1.4</h2>
+              <span class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+            </div>
+            <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$1,740</span>
+            <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+              <span class="truncate">Seller: Sofia Patel</span>
+              <span class="shrink-0 tabular-nums">Dec 11, 2026</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Order 3: Cancelled -->
+        <a href="../order-detail/OrderDetail.html" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex gap-gutter-md shadow-sm hover:border-light-primary transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1cP7vam_HkNMwVEQyocVZh3f8Ih5v3UMU60uo1V7yC8Q_3DNgw1W2rT5ZC-pc_xnd2lkPyHvAGmEtTr06n_i5gSo3RXAQ4LvpbwCB16HdXv-M180Bs7dYfirFv9UYPQqmYthIdq2BRFRqHmN4xb5DvgjuOKDkG_u8xkwF5vZc0lyrSl0YaRzV8LgqkvqFUYTowpsBI8m86VjCreke9DhaK_y3ar5ja7rz5eM8Q8GJUkvz-aghMu8MGymQsSY" alt="MacBook Pro 14 M3 Pro" class="w-20 h-20 rounded object-cover shrink-0 bg-light-surface-container">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">MacBook Pro 14&#34; M3 Pro</h2>
+              <span class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Cancelled</span>
+            </div>
+            <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$1,450</span>
+            <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+              <span class="truncate">Seller: Liam Brooks</span>
+              <span class="shrink-0 tabular-nums">Dec 04, 2026</span>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- MY ADS TAB -->
+      <section id="tab-ads" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <a href="../listing-detail/ListingDetail.html" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex gap-gutter-md shadow-sm hover:border-light-primary transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC85smhY-AjwlrhEKOWKNzuHXagmL_t65-rA-9hV12hPCCm1MDcA5ulvI2jQ-NsVP8ir3wjWWQ_ArnEjLAg2uSuunxLD9x1GZg-ZdrOjxl2gEcrh-_Kxd2ckYfSn5-srciR7oF8ZrWWxjgu6t0EbXu1HWuquBsCiffiriKKy8wjx4BfCVYX8nXhy2BxGzUawALa14E2QdqawuJ6C9XZdXNgRUe80XRPlq9nz6dNvSc9ewngc77oPrXp9v__i6b08YW6" alt="Breville Dual Boiler BES920" class="w-20 h-20 rounded object-cover shrink-0">
+          <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface truncate">Breville Dual Boiler BES920</h2>
+              <span class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Live</span>
+            </div>
+            <span class="font-headline text-headline-sm text-light-on-surface tabular-nums">$940</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">24 views • 3 bids</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- MY BIDS TAB -->
+      <section id="tab-bids" hidden class="tab-panel flex flex-col gap-gutter-md">
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-light-on-surface">2021 Trek Checkpoint ALR 5</h2>
+            <span class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm bg-light-surface-container-low rounded p-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Your bid</span>
+              <span class="font-headline text-headline-sm text-light-on-surface tabular-nums">$1,200</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant">You receive</span>
+              <span class="font-headline text-headline-sm text-light-primary tabular-nums">$1,140</span>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" class="px-gutter-lg py-gutter-xs rounded-full border border-light-outline-variant font-label text-label-md text-light-error hover:bg-light-error-container">Withdraw</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- CHATS TAB -->
+      <section id="tab-chats" hidden class="tab-panel flex flex-col gap-gutter-sm">
+        <a href="../chat-thread/ChatThread.html" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm hover:border-light-primary transition-colors">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUDw5MbiTl8el8H0rLz-bpIJuXL3_GeKO__ZuXtCzfUtfQ_lYkDi9nvaUJV02rtVy7UCY0F_r2QiIot2sMyFWRU3z5CkRte6DRYXQCEDHuEF9wuYseJcDVjNHD97jc6byywT2UOU5iieVKbPg9pJEgV79Aj7WA1qvlGhEY0dahTgpDqZtf38d87rG_jkdn9NcyGQcTTxzNqFbdU3FjYHSd205YFcxSu_2eTXurayDkqJ3DOdlmJ2jO7prr5ZM" alt="Marcus Chen" class="w-11 h-11 rounded-full object-cover shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-light-on-surface truncate">Marcus Chen</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant truncate">Can I inspect the Vespa at 4pm?</span>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">2</span>
+        </a>
+      </section>
+
+      <!-- EMPTY STATE (Toggled via Preview empty) -->
+      <section id="empty-state" hidden class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md mt-gutter-md shadow-sm">
+        <div class="w-16 h-16 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]">inbox</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Nothing here yet</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">Your active orders, bids, and listings will appear here as soon as you start trading.</p>
+        </div>
+        <a href="../explore-listings/Explore.html" class="px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          Browse Marketplace
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../explore-listings/Explore.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
+      </a>
+      <a href="../post-ad-category/PostAdCategory.html" class="flex flex-col items-center -mt-4 gap-gutter-xs text-light-primary">
+        <span class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-md border-4 border-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-[24px]">add</span>
+        </span>
+        <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Post Ad</span>
+      </a>
+      <a href="../activity/Activity.html" class="flex flex-col items-center gap-gutter-xs text-light-primary" aria-current="page">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Activity</span>
+      </a>
+      <a href="../account/Account.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentTab = 'orders';
+    let showEmpty = false;
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll('.seg-tab').forEach((el) => {
+        const active = el === btn;
+        el.setAttribute('aria-selected', active ? 'true' : 'false');
+        el.className = active
+          ? 'seg-tab py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors'
+          : 'seg-tab py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors';
+      });
+      renderPanels();
+    }
+
+    function toggleEmptyDemo() {
+      showEmpty = !showEmpty;
+      document.getElementById('empty-toggle-btn').textContent = showEmpty ? 'Show items' : 'Preview empty';
+      renderPanels();
+    }
+
+    function renderPanels() {
+      document.querySelectorAll('.tab-panel').forEach((p) => { p.hidden = true; });
+      const emptyEl = document.getElementById('empty-state');
+      if (showEmpty) {
+        emptyEl.hidden = false;
+      } else {
+        emptyEl.hidden = true;
+        document.getElementById(`tab-${currentTab}`).hidden = false;
+      }
+    }
+  </script>
+
+
+</body></html>

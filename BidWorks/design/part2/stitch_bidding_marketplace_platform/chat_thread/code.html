@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Thread — BidWorks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#5B21B6',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F6F8FB',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#1E3A8A',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#1B347D',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#BFDBFE',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#4C1D95',
+        'dark-tertiary-container': '#5B21B6',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1B',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header + Pinned Listing -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant flex flex-col">
+      <div class="px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../chat-list/ChatList.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Chats" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUDw5MbiTl8el8H0rLz-bpIJuXL3_GeKO__ZuXtCzfUtfQ_lYkDi9nvaUJV02rtVy7UCY0F_r2QiIot2sMyFWRU3z5CkRte6DRYXQCEDHuEF9wuYseJcDVjNHD97jc6byywT2UOU5iieVKbPg9pJEgV79Aj7WA1qvlGhEY0dahTgpDqZtf38d87rG_jkdn9NcyGQcTTxzNqFbdU3FjYHSd205YFcxSu_2eTXurayDkqJ3DOdlmJ2jO7prr5ZM" alt="Marcus Chen" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="flex flex-col min-w-0">
+            <h1 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Marcus Chen</h1>
+            <span class="font-body text-body-sm text-success">Online</span>
+          </div>
+        </div>
+        <a href="../chat-multiselect/ChatMultiSelect.html" class="px-gutter-sm py-gutter-xs rounded-full border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+          Select
+        </a>
+      </div>
+
+      <!-- Pinned Listing Header -->
+      <a href="../listing-detail/ListingDetail.html" class="px-page-margin py-gutter-sm bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDCYx3Pps8swQabb67cfhIIf2gMRPPgYd2QS7jGOD9LtG4rVFsC3hgUjIhEymmtzjFRz_vm843cgJpQsXl7AQOR8R3Ry4mW_XH7Qjs6Za17Y6lt4QS8v0l8zCYKmGA-WTcgiXpkXfTagvBG-sRlBc1yCmKCL_Or76u8qFP9m2zfYhzOThRWZKVXBBsfnYq3YUq1MNF5h6Hs6uXCL_CkN8ke6TuYeIWfWkPGmdh2jJs2eJKhPI_Q5W4ScYAmmEJsw" alt="2022 Vespa Primavera 150" class="w-10 h-10 rounded-sm object-cover shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-label-lg text-light-on-surface truncate">2022 Vespa Primavera 150</span>
+            <span class="font-body text-body-sm text-light-primary tabular-nums">$3,500 • Accepted Bid</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+      </a>
+    </header>
+
+    <!-- Message Thread -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Received Message with Translate Link -->
+      <div class="self-start max-w-[82%] flex flex-col gap-1">
+        <div class="rounded-md rounded-ts-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-light-on-surface" dir="rtl" lang="ar">مرحباً، هل يمكنني فحص الدراجة اليوم الساعة 4 مساءً؟</p>
+          <div id="translated-box" class="pt-gutter-xs border-t border-light-outline-variant">
+            <p class="font-body text-body-sm text-light-on-surface-variant italic">Translated: Hello, can I inspect the scooter today at 4 PM?</p>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md pt-0.5">
+            <button type="button" onclick="toggleTranslate()" class="font-label text-label-sm text-light-primary hover:underline">Translate</button>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10:32 AM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sent Message with Double Tick -->
+      <div class="self-end max-w-[82%] flex flex-col gap-1">
+        <div class="rounded-md rounded-te-sm bg-light-primary text-light-on-primary p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-md text-balance">Yes, 4 PM in Pearl District works great! Sending a quick photo and inspection PDF.</p>
+          <div class="flex items-center justify-end gap-1">
+            <span class="font-body text-body-sm text-light-on-primary tabular-nums">10:35 AM</span>
+            <span class="material-symbols-outlined text-[15px] text-light-on-primary">done_all</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image / Video Message with Loading Spinner -->
+      <div class="self-end max-w-[72%]">
+        <div class="rounded-md rounded-te-sm bg-light-primary p-1.5 shadow-sm flex flex-col gap-1">
+          <div class="relative rounded-sm overflow-hidden aspect-[4/3] bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDCYx3Pps8swQabb67cfhIIf2gMRPPgYd2QS7jGOD9LtG4rVFsC3hgUjIhEymmtzjFRz_vm843cgJpQsXl7AQOR8R3Ry4mW_XH7Qjs6Za17Y6lt4QS8v0l8zCYKmGA-WTcgiXpkXfTagvBG-sRlBc1yCmKCL_Or76u8qFP9m2zfYhzOThRWZKVXBBsfnYq3YUq1MNF5h6Hs6uXCL_CkN8ke6TuYeIWfWkPGmdh2jJs2eJKhPI_Q5W4ScYAmmEJsw" alt="Scooter video preview" class="w-full h-full object-cover opacity-75">
+            <div class="absolute inset-0 bg-light-scrim/40 flex flex-col items-center justify-center gap-1 text-light-on-primary">
+              <span class="material-symbols-outlined text-[28px] animate-spin">progress_activity</span>
+              <span class="font-label text-label-sm tabular-nums">Uploading video 68%</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-1 px-1">
+            <span class="font-body text-body-sm text-light-on-primary tabular-nums">10:36 AM</span>
+            <span class="material-symbols-outlined text-[15px] text-light-on-primary">schedule</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice Message Bubble with Waveform -->
+      <div class="self-start max-w-[80%]">
+        <div class="rounded-md rounded-ts-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Play voice message" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+          </button>
+          <div class="flex items-center gap-1 h-6" aria-hidden="true">
+            <span class="w-1 h-2 rounded-full bg-light-primary"></span>
+            <span class="w-1 h-4 rounded-full bg-light-primary"></span>
+            <span class="w-1 h-5 rounded-full bg-light-primary"></span>
+            <span class="w-1 h-3 rounded-full bg-light-primary"></span>
+            <span class="w-1 h-6 rounded-full bg-light-primary"></span>
+            <span class="w-1 h-3 rounded-full bg-light-outline-variant"></span>
+            <span class="w-1 h-4 rounded-full bg-light-outline-variant"></span>
+            <span class="w-1 h-2 rounded-full bg-light-outline-variant"></span>
+            <span class="w-1 h-5 rounded-full bg-light-outline-variant"></span>
+            <span class="w-1 h-3 rounded-full bg-light-outline-variant"></span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums ms-1">0:24</span>
+        </div>
+      </div>
+
+      <!-- Document Bubble -->
+      <div class="self-end max-w-[82%]">
+        <div class="rounded-md rounded-te-sm bg-light-primary text-light-on-primary p-gutter-md shadow-sm flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-sm bg-light-on-primary/15 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]">description</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md truncate">Inspection_Report_Vespa.pdf</span>
+            <span class="font-body text-body-sm text-light-on-primary tabular-nums">1.4 MB • PDF</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] shrink-0">download</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Input Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm flex items-center gap-gutter-xs">
+      <button type="button" aria-label="Attach file" class="w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">attach_file</span>
+      </button>
+      <button type="button" aria-label="Open camera" class="w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+      </button>
+      <input type="text" aria-label="Message input" placeholder="Message Marcus..." class="flex-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0 focus:outline-none">
+      <button type="button" aria-label="Record voice message" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">mic</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleTranslate() {
+      const box = document.getElementById('translated-box');
+      box.hidden = !box.hidden;
+    }
+  </script>
+
+
+</body></html>

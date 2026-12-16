@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Your Bid — BidWorks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EDE9FE',
+        'light-on-tertiary-container': '#5B21B6',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F6F8FB',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#93C5FD',
+        'light-shadow': '#0F172A',
+        'light-scrim': '#0F172A',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#1E3A8A',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#1B347D',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#BFDBFE',
+        'dark-tertiary': '#C4B5FD',
+        'dark-on-tertiary': '#4C1D95',
+        'dark-tertiary-container': '#5B21B6',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1B',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0B1120',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#2563EB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface-dim relative flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background Preview Context (Dimmed Listing Detail) -->
+    <div aria-hidden="true" class="absolute inset-0 overflow-hidden opacity-45 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDCYx3Pps8swQabb67cfhIIf2gMRPPgYd2QS7jGOD9LtG4rVFsC3hgUjIhEymmtzjFRz_vm843cgJpQsXl7AQOR8R3Ry4mW_XH7Qjs6Za17Y6lt4QS8v0l8zCYKmGA-WTcgiXpkXfTagvBG-sRlBc1yCmKCL_Or76u8qFP9m2zfYhzOThRWZKVXBBsfnYq3YUq1MNF5h6Hs6uXCL_CkN8ke6TuYeIWfWkPGmdh2jJs2eJKhPI_Q5W4ScYAmmEJsw" alt class="w-full h-64 object-cover">
+      <div class="p-page-margin flex flex-col gap-gutter-sm">
+        <span class="font-headline text-display-lg-mobile text-light-on-surface">$3,650</span>
+        <span class="font-headline text-headline-md text-light-on-surface">2022 Vespa Primavera 150</span>
+      </div>
+    </div>
+
+    <!-- Scrim -->
+    <div class="fixed inset-0 max-w-[390px] mx-auto bg-light-scrim/50 z-10"></div>
+
+    <!-- Bottom Sheet -->
+    <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="relative z-20 w-full rounded-t-lg bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg pt-gutter-sm pb-gutter-xl flex flex-col gap-gutter-md shadow-lg">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto"></div>
+
+      <!-- Sheet Header -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h1 id="sheet-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Place your bid</h1>
+        <a href="../listing-detail/ListingDetail.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close bottom sheet" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </a>
+      </header>
+
+      <!-- Listing Mini Summary -->
+      <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDCYx3Pps8swQabb67cfhIIf2gMRPPgYd2QS7jGOD9LtG4rVFsC3hgUjIhEymmtzjFRz_vm843cgJpQsXl7AQOR8R3Ry4mW_XH7Qjs6Za17Y6lt4QS8v0l8zCYKmGA-WTcgiXpkXfTagvBG-sRlBc1yCmKCL_Or76u8qFP9m2zfYhzOThRWZKVXBBsfnYq3YUq1MNF5h6Hs6uXCL_CkN8ke6TuYeIWfWkPGmdh2jJs2eJKhPI_Q5W4ScYAmmEJsw" alt="2022 Vespa Primavera 150" class="w-14 h-12 rounded-sm object-cover shrink-0">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">2022 Vespa Primavera 150</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Asking $3,650 • Avg bid $3,480</span>
+        </div>
+      </div>
+
+      <!-- Bid Form -->
+      <form onsubmit="handleBidSubmit(event)" class="flex flex-col gap-gutter-md">
+        <!-- Amount Input -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Bid amount</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md font-headline text-headline-sm text-light-on-surface-variant">$</span>
+            <input id="bid-amount" type="number" value="3500" min="100" step="10" inputmode="decimal" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-8 pr-gutter-md py-gutter-sm font-headline text-headline-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Delivery Time -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Delivery time</span>
+          <select id="delivery-time" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <option value="pickup-2d">Local pickup within 2 days</option>
+            <option value="pickup-week">Local pickup this weekend</option>
+            <option value="courier-5d">Insured local courier (3–5 days)</option>
+          </select>
+        </label>
+
+        <!-- Proposal Textarea + Counter (0/500) -->
+        <div class="flex flex-col gap-gutter-xs w-full">
+          <div class="flex items-center justify-between">
+            <label for="proposal-text" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Proposal note</label>
+            <span id="char-counter" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0/500</span>
+          </div>
+          <textarea id="proposal-text" rows="3" maxlength="500" placeholder="Share pickup availability or any questions for Elena..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none resize-none"></textarea>
+        </div>
+
+        <!-- Platform Fee & Net Payout Breakdown -->
+        <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Your bid</span>
+            <span id="summary-bid" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$3,500.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Platform fee (5%)</span>
+            <span id="summary-fee" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">-$175.00</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex items-center justify-between">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Net payout to seller</span>
+            <span id="summary-net" class="font-headline text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">$3,325.00</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span id="submit-label" data-design-text-token="label-lg">Submit Bid</span>
+        </button>
+      </form>
+    </section>
+
+  </div>
+
+  <script>
+    const amountInput = document.getElementById('bid-amount');
+    const proposalInput = document.getElementById('proposal-text');
+    const charCounter = document.getElementById('char-counter');
+    const summaryBid = document.getElementById('summary-bid');
+    const summaryFee = document.getElementById('summary-fee');
+    const summaryNet = document.getElementById('summary-net');
+
+    function updateBreakdown() {
+      const val = Math.max(0, parseFloat(amountInput.value) || 0);
+      const fee = val * 0.05;
+      const net = val - fee;
+      const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      summaryBid.textContent = fmt(val);
+      summaryFee.textContent = '-' + fmt(fee);
+      summaryNet.textContent = fmt(net);
+    }
+
+    amountInput.addEventListener('input', updateBreakdown);
+    proposalInput.addEventListener('input', () => {
+      charCounter.textContent = `${proposalInput.value.length}/500`;
+    });
+
+    function handleBidSubmit(e) {
+      e.preventDefault();
+      document.getElementById('submit-label').textContent = 'Bid Submitted';
+    }
+  </script>
+
+
+</body></html>
