@@ -36,6 +36,10 @@ abstract final class AppText {
   static TextStyle get labelLg => _jakarta(14, 18, FontWeight.w600, 0.1);
   static TextStyle get labelMd => _jakarta(12, 16, FontWeight.w600, 0.2);
   static TextStyle get labelSm => _jakarta(12, 16, FontWeight.w600, 0.2);
+
+  /// Money: bold with tabular figures so amounts line up and don't jitter.
+  static TextStyle price([double size = 16]) =>
+      _jakarta(size, size * 1.3, FontWeight.w700, -0.2).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 }
 
 abstract final class AppTheme {
@@ -78,6 +82,11 @@ abstract final class AppTheme {
     );
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.surface,
+      tooltipTheme: TooltipThemeData(
+        waitDuration: const Duration(milliseconds: 600),
+        textStyle: AppText.labelSm.copyWith(color: AppColors.inverseOnSurface),
+        decoration: BoxDecoration(color: AppColors.inverseSurface, borderRadius: BorderRadius.circular(Radii.sm)),
+      ),
       dividerTheme: const DividerThemeData(color: AppColors.outlineVariant, space: 1, thickness: 1),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

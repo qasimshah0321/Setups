@@ -10,6 +10,9 @@ import '../../widgets/listing_card.dart';
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
 
+  /// Set by other tabs (e.g. Home's category shortcuts) to open Explore pre-filtered.
+  static final requestedCategory = ValueNotifier<String?>(null);
+
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
 }
@@ -17,6 +20,24 @@ class ExploreScreen extends StatefulWidget {
 class _ExploreScreenState extends State<ExploreScreen> {
   String _query = '';
   String? _category;
+
+  @override
+  void initState() {
+    super.initState();
+    _category = ExploreScreen.requestedCategory.value;
+    ExploreScreen.requestedCategory.addListener(_onRequestedCategory);
+  }
+
+  @override
+  void dispose() {
+    ExploreScreen.requestedCategory.removeListener(_onRequestedCategory);
+    super.dispose();
+  }
+
+  void _onRequestedCategory() {
+    final c = ExploreScreen.requestedCategory.value;
+    if (c != null) setState(() => _category = c);
+  }
 
   List<Listing> get _results => MockData.all.where((l) {
         final q = _query.trim().toLowerCase();
@@ -140,7 +161,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       crossAxisCount: 2,
                       mainAxisSpacing: Gap.sm,
                       crossAxisSpacing: Gap.sm,
-                      childAspectRatio: 0.68,
+                      childAspectRatio: 0.76,
                     ),
                     itemCount: results.length,
                     itemBuilder: (_, i) => ListingGridCard(results[i]),

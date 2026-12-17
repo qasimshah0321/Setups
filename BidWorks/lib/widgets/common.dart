@@ -158,17 +158,28 @@ class SecondaryButton extends StatelessWidget {
 }
 
 /// 40px round white button with a border, used for back/close/share actions.
+/// [tooltip] is also the screen-reader label, so always pass one.
 class CircleIconButton extends StatelessWidget {
-  const CircleIconButton(this.icon, {super.key, this.onTap, this.size = 40, this.badge});
+  const CircleIconButton(this.icon, {super.key, this.onTap, this.size = 40, this.badge, this.tooltip});
 
   final IconData icon;
   final VoidCallback? onTap;
   final double size;
   final Widget? badge;
+  final String? tooltip;
+
+  /// Default label for the common header icons.
+  String? get _label =>
+      tooltip ??
+      switch (icon) {
+        Icons.arrow_back => 'Back',
+        Icons.close => 'Close',
+        _ => null,
+      };
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    final button = Material(
       color: AppColors.surfaceLowest,
       shape: const CircleBorder(side: BorderSide(color: AppColors.outlineVariant)),
       child: InkWell(
@@ -188,6 +199,9 @@ class CircleIconButton extends StatelessWidget {
         ),
       ),
     );
+    final label = _label;
+    if (label == null) return button;
+    return Tooltip(message: label, child: Semantics(button: true, label: label, child: button));
   }
 }
 
@@ -269,8 +283,9 @@ class StepHeader extends StatelessWidget {
 }
 
 /// White rounded card with a hairline border.
+/// [elevated] adds a soft shadow, used for tappable listing cards so they read as objects.
 class SurfaceCard extends StatelessWidget {
-  const SurfaceCard({super.key, required this.child, this.padding = const EdgeInsets.all(Gap.lg), this.color = AppColors.surfaceLowest, this.onTap, this.borderColor = AppColors.outlineVariant, this.radius = Radii.md});
+  const SurfaceCard({super.key, required this.child, this.padding = const EdgeInsets.all(Gap.lg), this.color = AppColors.surfaceLowest, this.onTap, this.borderColor = AppColors.outlineVariant, this.radius = Radii.md, this.elevated = false});
 
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -278,16 +293,20 @@ class SurfaceCard extends StatelessWidget {
   final VoidCallback? onTap;
   final Color borderColor;
   final double radius;
+  final bool elevated;
 
   @override
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      side: BorderSide(color: borderColor),
+      side: BorderSide(color: elevated ? AppColors.outlineVariant.withValues(alpha: 0.6) : borderColor),
     );
     return Material(
       color: color,
       shape: shape,
+      elevation: elevated ? 2 : 0,
+      shadowColor: AppColors.scrim.withValues(alpha: 0.18),
+      surfaceTintColor: Colors.transparent,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

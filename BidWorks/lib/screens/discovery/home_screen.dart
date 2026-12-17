@@ -7,6 +7,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/listing_card.dart';
 import '../main_shell.dart';
+import 'explore_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,7 +17,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _category = 0;
 
   String get _greeting {
     final h = DateTime.now().hour;
@@ -52,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 CircleIconButton(
                   Icons.notifications_outlined,
+                  tooltip: 'Notifications, 3 unread',
                   onTap: () => Navigator.pushNamed(context, Routes.notifications),
                   badge: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -70,9 +71,9 @@ class _HomeScreenState extends State<HomeScreen> {
             child: _SearchBar(onTap: toExplore),
           ),
           const SizedBox(height: Gap.sm),
-          // Category chips
+          // Category shortcuts: open Explore filtered to that category.
           SizedBox(
-            height: 36,
+            height: 48,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: Gap.page),
@@ -80,28 +81,28 @@ class _HomeScreenState extends State<HomeScreen> {
               separatorBuilder: (_, _) => const SizedBox(width: Gap.sm),
               itemBuilder: (_, i) {
                 final (label, icon) = MockData.categories[i];
-                final active = i == _category;
-                return GestureDetector(
-                  onTap: () {
-                    setState(() => _category = i);
-                    toExplore();
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Gap.md),
-                    decoration: BoxDecoration(
-                      color: active ? AppColors.primary : AppColors.surfaceLowest,
-                      borderRadius: BorderRadius.circular(99),
-                      border: Border.all(color: active ? AppColors.primary : AppColors.outlineVariant),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(icon, size: 16, color: active ? AppColors.onPrimary : AppColors.onSurface),
-                        const SizedBox(width: Gap.xs),
-                        Text(
-                          label,
-                          style: AppText.labelMd.copyWith(color: active ? AppColors.onPrimary : AppColors.onSurface),
+                return Center(
+                  child: Material(
+                    color: AppColors.surfaceLowest,
+                    shape: const StadiumBorder(side: BorderSide(color: AppColors.outlineVariant)),
+                    child: InkWell(
+                      customBorder: const StadiumBorder(),
+                      onTap: () {
+                        ExploreScreen.requestedCategory.value = null;
+                        ExploreScreen.requestedCategory.value = label;
+                        toExplore();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Gap.md, vertical: Gap.sm),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(icon, size: 18, color: AppColors.primary),
+                            const SizedBox(width: Gap.xs + 2),
+                            Text(label, style: AppText.labelMd.copyWith(color: AppColors.onSurface)),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 );
@@ -176,33 +177,43 @@ class _HomeScreenState extends State<HomeScreen> {
                   physics: const NeverScrollableScrollPhysics(),
                   mainAxisSpacing: Gap.sm,
                   crossAxisSpacing: Gap.sm,
-                  childAspectRatio: 0.68,
+                  childAspectRatio: 0.76,
                   children: [for (final l in MockData.browse) ListingGridCard(l)],
                 ),
                 const SizedBox(height: Gap.xl),
                 // My listings
-                SectionTitle('My listings', trailing: Text('2 active', style: AppText.bodySm)),
+                SectionTitle('My listings', trailing: Text('${MockData.mine.length} active', style: AppText.bodySm)),
                 const SizedBox(height: Gap.sm),
-                SurfaceCard(
-                  padding: const EdgeInsets.all(Gap.md),
-                  onTap: () => Navigator.pushNamed(context, Routes.listingDetail, arguments: MockData.breville),
-                  child: Row(
-                    children: [
-                      AppImage(MockData.breville.image, width: 48, height: 48, radius: Radii.sm),
-                      const SizedBox(width: Gap.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(MockData.breville.title, overflow: TextOverflow.ellipsis, style: AppText.titleMd),
-                            Text('\$940 • 24 views', style: AppText.bodySm),
-                          ],
+                for (final l in MockData.mine) ...[
+                  SurfaceCard(
+                    padding: const EdgeInsets.all(Gap.md),
+                    onTap: () => Navigator.pushNamed(context, Routes.listingDetail, arguments: l),
+                    child: Row(
+                      children: [
+                        AppImage(l.image, width: 56, height: 56, radius: Radii.sm),
+                        const SizedBox(width: Gap.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(l.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.titleMd),
+                              const SizedBox(height: 2),
+                              Row(
+                                children: [
+                                  Text(money(l.price), style: AppText.price(14).copyWith(color: AppColors.onSurface)),
+                                  const SizedBox(width: Gap.sm),
+                                  BidCount(l),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Pill.status(Status.live),
-                    ],
+                        Pill.status(Status.live),
+                      ],
+                    ),
                   ),
-                ),
+                  const SizedBox(height: Gap.sm),
+                ],
               ],
             ),
           ),

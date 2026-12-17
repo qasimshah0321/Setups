@@ -17,6 +17,17 @@ abstract final class Img {
   static const onboarding3 = '$_dir/onboarding3.jpg';
 }
 
+class Seller {
+  const Seller(this.name, this.initials, this.rating, this.reviews, this.since, {this.avatar, this.verified = true});
+  final String name;
+  final String initials;
+  final double rating;
+  final int reviews;
+  final int since;
+  final String? avatar;
+  final bool verified;
+}
+
 class Listing {
   const Listing({
     required this.id,
@@ -24,8 +35,12 @@ class Listing {
     required this.price,
     required this.location,
     required this.image,
+    required this.seller,
+    required this.specs,
+    required this.description,
     this.bids,
     this.category = 'Vehicles',
+    this.listedAgo = '2h ago',
   });
 
   final String id;
@@ -33,14 +48,20 @@ class Listing {
   final int price;
   final String location;
   final String image;
+  final Seller seller;
+  final List<(String, String)> specs;
+  final String description;
+  final String listedAgo;
 
   /// null means a fixed-price listing.
   final int? bids;
   final String category;
 
   bool get isFixed => bids == null;
-}
 
+  /// Listings posted by the signed-in user get owner actions instead of Bid/Buy.
+  bool get isMine => seller.name == MockData.userName;
+}
 String money(num v, {bool cents = false}) {
   final neg = v < 0;
   final abs = v.abs();
@@ -58,6 +79,12 @@ String money(num v, {bool cents = false}) {
 abstract final class MockData {
   static const userName = 'Elena Vance';
 
+  static const me = Seller(userName, 'EV', 4.9, 42, 2021, avatar: Img.avatar);
+  static const _sofia = Seller('Sofia Patel', 'SP', 4.8, 31, 2020);
+  static const _liam = Seller('Liam Brooks', 'LB', 4.6, 18, 2022);
+  static const _jordan = Seller('Jordan Lee', 'JL', 4.7, 25, 2019);
+  static const _noah = Seller('Noah Kim', 'NK', 5.0, 9, 2024, verified: false);
+
   static const vespa = Listing(
     id: 'vespa',
     title: '2022 Vespa Primavera 150',
@@ -65,6 +92,20 @@ abstract final class MockData {
     location: 'Portland, OR',
     image: Img.vespa,
     bids: 6,
+    seller: me,
+    specs: [
+      ('Year', '2022'),
+      ('Mileage', '1,840 mi'),
+      ('Condition', 'Like New'),
+      ('Brand', 'Vespa'),
+      ('Engine', '150cc 4-Stroke'),
+      ('Title', 'Clean'),
+    ],
+    description:
+        'Garage-kept 2022 Vespa Primavera 150 in Sage Green with only 1,840 miles. Recently completed the '
+        '1,500-mile dealer service with fresh synthetic oil, brake inspection, and new rear tire.\n\n'
+        "Includes factory color-matched top case, two original keys, owner's manual, and clean Oregon title in "
+        'hand. Zero drops or scratches. Available for local inspection in Pearl District.',
   );
   static const trek = Listing(
     id: 'trek',
@@ -73,6 +114,20 @@ abstract final class MockData {
     location: 'Seattle, WA',
     image: Img.trek,
     bids: 4,
+    seller: _jordan,
+    listedAgo: '5h ago',
+    specs: [
+      ('Year', '2021'),
+      ('Frame size', '56 cm'),
+      ('Condition', 'Excellent'),
+      ('Brand', 'Trek'),
+      ('Groupset', 'Shimano GRX 600'),
+      ('Wheels', '700c tubeless'),
+    ],
+    description:
+        'Aluminium gravel bike, ridden for two seasons and serviced every spring. New chain and bar tape in '
+        'March; tubeless set-up with 40 mm tyres.\n\nComes with two bottle cages and the original reflectors. '
+        'Test rides welcome in Capitol Hill.',
   );
   static const fuji = Listing(
     id: 'fuji',
@@ -82,6 +137,19 @@ abstract final class MockData {
     image: Img.fuji,
     bids: 9,
     category: 'Electronics',
+    seller: _sofia,
+    listedAgo: '1d ago',
+    specs: [
+      ('Body', 'X-T5, silver'),
+      ('Lens', 'XF 23mm f/1.4 R LM WR'),
+      ('Condition', 'Like New'),
+      ('Shutter count', '3,200'),
+      ('Batteries', '2 included'),
+      ('Box', 'Original'),
+    ],
+    description:
+        'Barely used X-T5 with the second-generation 23mm f/1.4. Sensor is spotless and the screen has had a '
+        'protector since day one.\n\nIncludes original box, strap, charger, and a spare battery.',
   );
   static const breville = Listing(
     id: 'breville',
@@ -90,6 +158,19 @@ abstract final class MockData {
     location: 'Portland, OR',
     image: Img.breville,
     category: 'Electronics',
+    seller: me,
+    listedAgo: '3d ago',
+    specs: [
+      ('Model', 'BES920'),
+      ('Condition', 'Very Good'),
+      ('Boilers', 'Dual stainless'),
+      ('Age', '3 years'),
+      ('Descaled', 'Nov 2026'),
+      ('Accessories', 'Tamper, jug'),
+    ],
+    description:
+        'Reliable dual-boiler espresso machine, descaled last month. Pulls consistent shots with PID '
+        'temperature control.\n\nIncludes 54 mm tamper, milk jug and single/double baskets. Local pickup only.',
   );
   static const macbook = Listing(
     id: 'macbook',
@@ -99,6 +180,19 @@ abstract final class MockData {
     image: Img.macbook,
     bids: 3,
     category: 'Electronics',
+    seller: _liam,
+    listedAgo: '6h ago',
+    specs: [
+      ('Chip', 'M3 Pro 11-core'),
+      ('Memory', '18 GB'),
+      ('Storage', '512 GB SSD'),
+      ('Battery cycles', '64'),
+      ('Condition', 'Excellent'),
+      ('Colour', 'Space Black'),
+    ],
+    description:
+        'Lightly used 14-inch MacBook Pro with 64 battery cycles. No scratches or dents; always used with a '
+        'sleeve.\n\nErased and ready to set up. Comes with the 70 W USB-C charger and original box.',
   );
   static const op1 = Listing(
     id: 'op1',
@@ -107,11 +201,24 @@ abstract final class MockData {
     location: 'Austin, TX',
     image: Img.op1,
     category: 'Electronics',
+    seller: _noah,
+    listedAgo: '2d ago',
+    specs: [
+      ('Model', 'OP-1 Field'),
+      ('Condition', 'Excellent'),
+      ('Firmware', 'Latest'),
+      ('Battery', 'Full health'),
+      ('Case', 'Soft case included'),
+      ('Box', 'Original'),
+    ],
+    description:
+        'Portable synth in excellent condition, used mostly at home. Includes the soft case, USB-C cable and '
+        'original packaging.',
   );
-
   static const all = [vespa, trek, fuji, breville, macbook, op1];
   static const featured = [vespa, fuji];
   static const browse = [trek, macbook];
+  static List<Listing> get mine => all.where((l) => l.isMine).toList();
 
   static const categories = <(String, IconData)>[
     ('Vehicles', Icons.directions_car_outlined),

@@ -15,6 +15,7 @@ enum ShellTab {
   explore,
   activity,
   account,
+  myAds,
   myBids,
   chats,
 }
@@ -59,6 +60,9 @@ class _MainShellState extends State<MainShell> {
       case ShellTab.activity:
         _index = 2;
         _activityTab = ActivityTab.orders;
+      case ShellTab.myAds:
+        _index = 2;
+        _activityTab = ActivityTab.ads;
       case ShellTab.myBids:
         _index = 2;
         _activityTab = ActivityTab.bids;

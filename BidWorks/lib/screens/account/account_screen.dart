@@ -105,7 +105,7 @@ class AccountScreen extends StatelessWidget {
             child: Column(
               children: [
                 item(Icons.manage_accounts_outlined, 'Edit Profile', () => Navigator.pushNamed(context, Routes.editProfile)),
-                item(Icons.inventory_2_outlined, 'My Listings', () => MainShell.goTo(context, ShellTab.activity)),
+                item(Icons.inventory_2_outlined, 'My Listings', () => MainShell.goTo(context, ShellTab.myAds)),
                 item(Icons.gavel, 'My Bids', () => MainShell.goTo(context, ShellTab.myBids)),
                 item(Icons.star_outline, 'My Reviews', () => Navigator.pushNamed(context, Routes.reviews)),
                 item(Icons.account_balance_outlined, 'Payout setup', () => Navigator.pushNamed(context, Routes.payoutSetup)),

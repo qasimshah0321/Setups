@@ -5,6 +5,7 @@ import '../../data/mock_data.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../main_shell.dart';
 import 'place_bid_sheet.dart';
 
 class ListingDetailScreen extends StatefulWidget {
@@ -24,15 +25,6 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
 
   static const _photoCount = 4;
 
-  static const _specs = [
-    ('Year', '2022'),
-    ('Mileage', '1,840 mi'),
-    ('Condition', 'Like New'),
-    ('Brand', 'Vespa'),
-    ('Engine', '150cc 4-Stroke'),
-    ('Title', 'Clean'),
-  ];
-
   @override
   void dispose() {
     _gallery.dispose();
@@ -47,6 +39,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final l = widget.listing;
+    final s = l.seller;
+    final paragraphs = l.description.split('\n\n');
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -57,10 +51,11 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CircleIconButton(Icons.share_outlined, onTap: () => showComingSoon(context, 'Sharing')),
+                  CircleIconButton(Icons.share_outlined, tooltip: 'Share', onTap: () => showComingSoon(context, 'Sharing')),
                   const SizedBox(width: Gap.sm),
                   CircleIconButton(
                     _favorite ? Icons.favorite : Icons.favorite_border,
+                    tooltip: _favorite ? 'Remove from saved' : 'Save',
                     onTap: () => setState(() => _favorite = !_favorite),
                   ),
                 ],
@@ -84,13 +79,13 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           left: Gap.md,
                           top: 0,
                           bottom: 0,
-                          child: Center(child: _galleryArrow(Icons.chevron_left, () => _go(-1))),
+                          child: Center(child: _galleryArrow(Icons.chevron_left, 'Previous photo', _photo == 0 ? null : () => _go(-1))),
                         ),
                         Positioned(
                           right: Gap.md,
                           top: 0,
                           bottom: 0,
-                          child: Center(child: _galleryArrow(Icons.chevron_right, () => _go(1))),
+                          child: Center(child: _galleryArrow(Icons.chevron_right, 'Next photo', _photo == _photoCount - 1 ? null : () => _go(1))),
                         ),
                         Positioned(
                           left: 0,
@@ -134,7 +129,13 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                       children: [
                         Row(
                           children: [
-                            Text(money(l.price), style: AppText.displayLg),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(l.isFixed ? 'Price' : 'Asking price', style: AppText.bodySm),
+                                Text(money(l.price), style: AppText.price(32).copyWith(color: AppColors.onSurface)),
+                              ],
+                            ),
                             const Spacer(),
                             if (!l.isFixed)
                               const Pill('Accepting Bids', fg: AppColors.primary)
@@ -149,7 +150,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           children: [
                             const Icon(Icons.location_on_outlined, size: 16, color: AppColors.onSurfaceVariant),
                             const SizedBox(width: 2),
-                            Expanded(child: Text('Pearl District, ${l.location} • Listed 2h ago', style: AppText.bodySm)),
+                            Expanded(child: Text('${l.location} • Listed ${l.listedAgo}', style: AppText.bodySm)),
                           ],
                         ),
                         const SizedBox(height: Gap.lg),
@@ -159,7 +160,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           onTap: () => Navigator.pushNamed(context, Routes.reviews),
                           child: Row(
                             children: [
-                              const Avatar(url: Img.avatar, size: 48),
+                              Avatar(url: s.avatar, initials: s.initials, size: 48),
                               const SizedBox(width: Gap.md),
                               Expanded(
                                 child: Column(
@@ -167,14 +168,19 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                   children: [
                                     Row(
                                       children: [
-                                        Text('Elena Vance', style: AppText.headlineSm),
-                                        const SizedBox(width: Gap.sm),
-                                        const Pill(
-                                          'Verified',
-                                          icon: Icons.verified,
-                                          bg: AppColors.successContainer,
-                                          fg: AppColors.onSuccessContainer,
+                                        Flexible(
+                                          child: Text(l.isMine ? '${s.name} (you)' : s.name,
+                                              style: AppText.headlineSm, maxLines: 1, overflow: TextOverflow.ellipsis),
                                         ),
+                                        if (s.verified) ...[
+                                          const SizedBox(width: Gap.sm),
+                                          const Pill(
+                                            'Verified',
+                                            icon: Icons.verified,
+                                            bg: AppColors.successContainer,
+                                            fg: AppColors.onSuccessContainer,
+                                          ),
+                                        ],
                                       ],
                                     ),
                                     const SizedBox(height: 2),
@@ -182,7 +188,10 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                                       children: [
                                         const Icon(Icons.star, size: 14, color: AppColors.warning),
                                         const SizedBox(width: 2),
-                                        Text('4.9 (42 reviews) • Member since 2021', style: AppText.bodySm),
+                                        Flexible(
+                                          child: Text('${s.rating} (${s.reviews} reviews) • Member since ${s.since}',
+                                              style: AppText.bodySm, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                        ),
                                       ],
                                     ),
                                   ],
@@ -202,24 +211,18 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           mainAxisSpacing: Gap.sm,
                           crossAxisSpacing: Gap.sm,
                           childAspectRatio: 2.8,
-                          children: [for (final (k, v) in _specs) _statTile(k, v)],
+                          children: [for (final (k, v) in l.specs) _statTile(k, v)],
                         ),
                         const SizedBox(height: Gap.xl),
                         Text('Description', style: AppText.headlineSm),
                         const SizedBox(height: Gap.sm),
-                        Text(
-                          'Garage-kept 2022 Vespa Primavera 150 in Sage Green with only 1,840 miles. Recently completed '
-                          'the 1,500-mile dealer service with fresh synthetic oil, brake inspection, and new rear tire.',
-                          style: AppText.bodyMd.copyWith(color: AppColors.onSurfaceVariant),
-                        ),
-                        if (_expanded) ...[
-                          const SizedBox(height: Gap.sm),
-                          Text(
-                            "Includes factory color-matched top case, two original keys, owner's manual, and clean Oregon "
-                            'title in hand. Zero drops or scratches. Available for local inspection in Pearl District.',
-                            style: AppText.bodyMd.copyWith(color: AppColors.onSurfaceVariant),
-                          ),
-                        ],
+                        Text(paragraphs.first, style: AppText.bodyMd.copyWith(color: AppColors.onSurfaceVariant)),
+                        if (_expanded)
+                          for (final p in paragraphs.skip(1)) ...[
+                            const SizedBox(height: Gap.sm),
+                            Text(p, style: AppText.bodyMd.copyWith(color: AppColors.onSurfaceVariant)),
+                          ],
+                        if (paragraphs.length > 1)
                         Align(
                           alignment: Alignment.centerLeft,
                           child: TextButton(
@@ -232,6 +235,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                           ),
                         ),
                         const SizedBox(height: Gap.sm),
+                        if (!l.isFixed)
                         SurfaceCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -260,7 +264,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
               ),
             ),
             BottomActionBar(
-              child: Row(
+              child: l.isMine ? _ownerActions(l) : Row(
                 children: [
                   Expanded(
                     child: SecondaryButton(
@@ -287,13 +291,53 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
     );
   }
 
-  Widget _galleryArrow(IconData icon, VoidCallback onTap) => Material(
-        color: AppColors.surfaceLowest.withValues(alpha: 0.9),
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: SizedBox(width: 32, height: 32, child: Icon(icon, size: 20)),
+  /// Your own listing: you can't bid on or message yourself, so offer the seller's next steps.
+  Widget _ownerActions(Listing l) => Row(
+        children: [
+          Expanded(
+            child: SecondaryButton('Edit listing', icon: Icons.edit_outlined,
+                onPressed: () => Navigator.pushNamed(context, Routes.postAdDetails)),
+          ),
+          const SizedBox(width: Gap.md),
+          Expanded(
+            child: PrimaryButton(l.isFixed ? 'Mark as sold' : 'Review bids',
+                onPressed: () => l.isFixed
+                    ? showComingSoon(context, 'Mark as sold')
+                    : MainShell.goTo(context, ShellTab.myAds)),
+          ),
+        ],
+      );
+
+  /// 40px touch target (32px visual) that fades out at the first/last photo.
+  Widget _galleryArrow(IconData icon, String label, VoidCallback? onTap) => AnimatedOpacity(
+        opacity: onTap == null ? 0 : 1,
+        duration: const Duration(milliseconds: 150),
+        child: Tooltip(
+          message: label,
+          child: Semantics(
+            button: true,
+            label: label,
+            child: InkResponse(
+              onTap: onTap,
+              radius: 22,
+              child: SizedBox(
+                width: 40,
+                height: 40,
+                child: Center(
+                  child: Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceLowest.withValues(alpha: 0.92),
+                      shape: BoxShape.circle,
+                      boxShadow: [BoxShadow(color: AppColors.scrim.withValues(alpha: 0.15), blurRadius: 6)],
+                    ),
+                    child: Icon(icon, size: 20, color: AppColors.onSurface),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
       );
 
