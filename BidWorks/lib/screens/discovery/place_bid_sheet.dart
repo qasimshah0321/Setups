@@ -147,7 +147,7 @@ class _PlaceBidSheetState extends State<_PlaceBidSheet> {
               ),
             ),
             const SizedBox(height: Gap.lg),
-            PrimaryButton('Submit Bid', onPressed: _submit),
+            PrimaryButton('Submit Bid', icon: Icons.gavel, color: AppColors.bid, onPressed: _submit),
           ],
         ),
       ),

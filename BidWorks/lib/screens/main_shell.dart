@@ -149,12 +149,12 @@ class _BottomNav extends StatelessWidget {
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: AppColors.primary,
+                            gradient: AppColors.brandGradient,
                             shape: BoxShape.circle,
                             border: Border.all(color: AppColors.surfaceLowest, width: 4),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primary.withValues(alpha: 0.3),
+                                color: AppColors.primary.withValues(alpha: 0.35),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
                               ),

@@ -85,7 +85,7 @@ class FeaturedCard extends StatelessWidget {
                   Positioned(
                     top: Gap.sm,
                     left: Gap.sm,
-                    child: Pill('${listing.bids} bids', icon: Icons.gavel, bg: AppColors.primary, fg: AppColors.onPrimary),
+                    child: Pill('${listing.bids} bids', icon: Icons.gavel, bg: AppColors.bid, fg: AppColors.onBid),
                   ),
                   if (listing.isMine) const Positioned(top: Gap.sm, right: Gap.sm, child: YourListingTag()),
                 ],
@@ -126,7 +126,7 @@ class BidCount extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fixed = listing.isFixed;
-    final color = fixed ? AppColors.onSurfaceVariant : AppColors.primary;
+    final color = fixed ? AppColors.onSurfaceVariant : AppColors.bid;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

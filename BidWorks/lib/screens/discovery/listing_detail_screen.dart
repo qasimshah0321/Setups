@@ -138,7 +138,7 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                             ),
                             const Spacer(),
                             if (!l.isFixed)
-                              const Pill('Accepting Bids', fg: AppColors.primary)
+                              const Pill('Accepting Bids', icon: Icons.gavel, bg: AppColors.bidContainer, fg: AppColors.onBidContainer)
                             else
                               const Pill('Fixed price', bg: AppColors.surfaceLow, fg: AppColors.onSurfaceVariant),
                           ],
@@ -277,6 +277,8 @@ class _ListingDetailScreenState extends State<ListingDetailScreen> {
                   Expanded(
                     child: PrimaryButton(
                       l.isFixed ? 'Buy Now' : 'Place Bid',
+                      icon: l.isFixed ? null : Icons.gavel,
+                      color: l.isFixed ? AppColors.primary : AppColors.bid,
                       onPressed: () => l.isFixed
                           ? Navigator.pushNamed(context, Routes.checkout)
                           : showPlaceBidSheet(context, l),

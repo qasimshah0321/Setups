@@ -544,7 +544,8 @@ class BrandMark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: inverted ? AppColors.surfaceLowest : AppColors.primary,
+        color: inverted ? AppColors.surfaceLowest : null,
+        gradient: inverted ? null : AppColors.brandGradient,
         borderRadius: BorderRadius.circular(size * 0.28),
       ),
       child: Icon(Icons.gavel, size: size * 0.5, color: inverted ? AppColors.primary : AppColors.onPrimary),

@@ -66,7 +66,7 @@ class PostAdReviewScreen extends StatelessWidget {
                               const Positioned(
                                 top: Gap.md,
                                 left: Gap.md,
-                                child: Pill('Accepting Bids', fg: AppColors.primary),
+                                child: Pill('Accepting Bids', icon: Icons.gavel, bg: AppColors.bidContainer, fg: AppColors.onBidContainer),
                               ),
                             ],
                           ),

@@ -149,7 +149,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: Gap.page),
             child: SectionTitle(
               'Featured deals',
-              trailing: const Pill('Hot Bids', bg: AppColors.tertiaryContainer, fg: AppColors.onTertiaryContainer),
+              trailing: const Pill('Hot Bids', icon: Icons.local_fire_department, bg: AppColors.bidContainer, fg: AppColors.onBidContainer),
             ),
           ),
           const SizedBox(height: Gap.sm),
