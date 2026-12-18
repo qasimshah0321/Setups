@@ -5,6 +5,7 @@ import '../screens/account/edit_profile_screen.dart';
 import '../screens/account/my_reviews_screen.dart';
 import '../screens/account/notifications_screen.dart';
 import '../screens/account/payout_setup_screen.dart';
+import '../screens/account/settings_screen.dart';
 import '../screens/auth/account_type_screen.dart';
 import '../screens/auth/onboarding_screen.dart';
 import '../screens/auth/register_screen.dart';
@@ -55,6 +56,7 @@ abstract final class Routes {
   static const chatThread = '/chat';
   static const chatSelect = '/chat/select';
   static const editProfile = '/edit-profile';
+  static const settings = '/settings';
   static const reviews = '/reviews';
   static const notifications = '/notifications';
 
@@ -80,6 +82,7 @@ abstract final class Routes {
       chatThread => ChatThreadScreen(chat: s.arguments as ChatPreview? ?? ActivityData.chats.first),
       chatSelect => const ChatSelectScreen(),
       editProfile => const EditProfileScreen(),
+      settings => const SettingsScreen(),
       reviews => const MyReviewsScreen(),
       notifications => const NotificationsScreen(),
       _ => const SplashScreen(),

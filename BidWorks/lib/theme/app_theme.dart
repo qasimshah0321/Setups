@@ -44,7 +44,7 @@ abstract final class AppText {
 
 abstract final class AppTheme {
   static ThemeData get light {
-    const scheme = ColorScheme(
+    final scheme = ColorScheme(
       brightness: Brightness.light,
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
@@ -104,7 +104,7 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(Radii.base),
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+          borderSide: BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(

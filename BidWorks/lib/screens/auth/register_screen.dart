@@ -6,8 +6,11 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 
-/// Registration steps 2–5 (step 1 is OTP verification):
-/// 2 Personal info, 3 Skills & experience, 4 Work mode & ID, 5 Review & submit.
+/// Sign-up after choosing an account type:
+/// 1 Personal info, 2 Verify email/phone (OTP screen), 3 Skills & experience,
+/// 4 Work mode & ID, 5 Review & submit.
+/// Step 2 is its own screen; it opens after step 1 so the user verifies the
+/// contact details they just entered, and the form resumes at step 3.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -16,21 +19,25 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  int _step = 2;
+  int _step = 1;
   final Set<String> _skills = {'Product Design', 'Photography', 'Bike Tune-up'};
   bool _online = true;
   bool _onsite = false;
 
   void _back() {
-    if (_step == 2) {
+    if (_step == 1) {
       Navigator.pop(context);
     } else {
-      setState(() => _step--);
+      // Step 2 (verification) is already done, so going back from 3 returns to 1.
+      setState(() => _step = _step == 3 ? 1 : _step - 1);
     }
   }
 
-  void _next() {
-    if (_step == 5) {
+  Future<void> _next() async {
+    if (_step == 1) {
+      final verified = await Navigator.pushNamed(context, Routes.verifyOtp);
+      if (verified == true && mounted) setState(() => _step = 3);
+    } else if (_step == 5) {
       Navigator.pushNamedAndRemoveUntil(context, Routes.main, (_) => false);
     } else {
       setState(() => _step++);
@@ -40,7 +47,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: _step == 2,
+      canPop: _step == 1,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -57,7 +64,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     key: ValueKey(_step),
                     padding: const EdgeInsets.all(Gap.page),
                     children: switch (_step) {
-                      2 => _personal(),
+                      1 => _personal(),
                       3 => _skillsStep(),
                       4 => _workStep(),
                       _ => _review(),
@@ -88,7 +95,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         Center(
           child: Stack(
             children: [
-              const Avatar(url: Img.avatar, size: 96),
+              Avatar(url: Img.avatar, size: 96),
               Positioned(
                 right: 0,
                 bottom: 0,
@@ -248,7 +255,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 onTap: () => showComingSoon(context, 'Document upload'),
                 child: Column(
                   children: [
-                    const Icon(Icons.badge_outlined, color: AppColors.primary, size: 28),
+                    Icon(Icons.badge_outlined, color: AppColors.primary, size: 28),
                     const SizedBox(height: Gap.sm),
                     Text("Upload Passport or Driver's License", style: AppText.labelLg),
                     const SizedBox(height: 2),
@@ -272,7 +279,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           children: [
             Row(
               children: [
-                const Avatar(url: Img.avatar, size: 48),
+                Avatar(url: Img.avatar, size: 48),
                 const SizedBox(width: Gap.md),
                 Expanded(
                   child: Column(
@@ -294,7 +301,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             InfoRow(
               'ID Verification',
               '',
-              valueWidget: const Pill('Ready to Verify', bg: AppColors.successContainer, fg: AppColors.onSuccessContainer),
+              valueWidget: Pill('Ready to Verify', bg: AppColors.successContainer, fg: AppColors.onSuccessContainer),
             ),
           ],
         ),

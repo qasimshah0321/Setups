@@ -123,8 +123,8 @@ class _PlaceBidSheetState extends State<_PlaceBidSheet> {
               maxLength: 500,
               style: AppText.bodyMd,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                hintText: 'Share pickup availability or any questions for Elena...',
+              decoration: InputDecoration(
+                hintText: 'Share pickup availability or any questions for ${widget.listing.seller.name.split(' ').first}...',
                 counterText: '',
               ),
             ),
@@ -147,7 +147,7 @@ class _PlaceBidSheetState extends State<_PlaceBidSheet> {
               ),
             ),
             const SizedBox(height: Gap.lg),
-            PrimaryButton('Submit Bid', icon: Icons.gavel, color: AppColors.bid, onPressed: _submit),
+            PrimaryButton('Submit Bid', icon: Icons.gavel, color: AppColors.bid, foreground: AppColors.onBid, onPressed: _submit),
           ],
         ),
       ),

@@ -185,14 +185,14 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                           Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const SizedBox(
+                              SizedBox(
                                 width: 28,
                                 height: 28,
                                 child: CircularProgressIndicator(
                                   value: 0.68,
                                   strokeWidth: 3,
                                   color: AppColors.onPrimary,
-                                  backgroundColor: Colors.white24,
+                                  backgroundColor: AppColors.onPrimary.withValues(alpha: 0.24),
                                 ),
                               ),
                               const SizedBox(height: Gap.sm),
@@ -212,7 +212,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                         Container(
                           width: 36,
                           height: 36,
-                          decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                          decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
                           child: const Icon(Icons.play_arrow, color: AppColors.onPrimary, size: 20),
                         ),
                         const SizedBox(width: Gap.sm),

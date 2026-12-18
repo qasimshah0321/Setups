@@ -48,14 +48,14 @@ class AccountScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               children: [
-                const Avatar(url: Img.avatar, size: 80),
+                Avatar(url: Img.avatar, size: 80),
                 const SizedBox(height: Gap.md),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(MockData.userName, style: AppText.headlineMd),
                     const SizedBox(width: Gap.sm),
-                    const Pill('Verified', icon: Icons.verified, bg: AppColors.successContainer, fg: AppColors.onSuccessContainer),
+                    Pill('Verified', icon: Icons.verified, bg: AppColors.successContainer, fg: AppColors.onSuccessContainer),
                   ],
                 ),
                 const SizedBox(height: Gap.xs),
@@ -87,7 +87,7 @@ class AccountScreen extends StatelessWidget {
                 const SizedBox(height: Gap.sm),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: const LinearProgressIndicator(
+                  child: LinearProgressIndicator(
                     value: 0.85,
                     minHeight: 8,
                     color: AppColors.primary,
@@ -110,7 +110,8 @@ class AccountScreen extends StatelessWidget {
                 item(Icons.star_outline, 'My Reviews', () => Navigator.pushNamed(context, Routes.reviews)),
                 item(Icons.account_balance_outlined, 'Payout setup', () => Navigator.pushNamed(context, Routes.payoutSetup)),
                 item(Icons.translate, 'Languages', () => Navigator.pushNamed(context, Routes.editProfile), value: 'English'),
-                item(Icons.settings_outlined, 'Settings', () => showComingSoon(context, 'Settings')),
+                item(Icons.settings_outlined, 'Settings', () => Navigator.pushNamed(context, Routes.settings),
+                    value: AppColors.palette.name),
                 const Divider(indent: Gap.lg, endIndent: Gap.lg),
                 ListTile(
                   onTap: () => Navigator.pushNamedAndRemoveUntil(context, Routes.signIn, (_) => false),

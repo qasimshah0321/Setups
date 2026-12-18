@@ -86,7 +86,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 children: [
                   Text("Don't have an account? ", style: AppText.bodyMd.copyWith(color: AppColors.onSurfaceVariant)),
                   GestureDetector(
-                    onTap: () => Navigator.pushNamed(context, Routes.accountType),
+                    onTap: () => Navigator.pushReplacementNamed(context, Routes.accountType),
                     child: Text('Sign Up', style: AppText.labelLg.copyWith(color: AppColors.primary)),
                   ),
                 ],

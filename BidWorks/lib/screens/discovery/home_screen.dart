@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.fromLTRB(Gap.page, Gap.md, Gap.page, Gap.sm),
             child: Row(
               children: [
-                const Avatar(url: Img.avatar, size: 44),
+                Avatar(url: Img.avatar, size: 44),
                 const SizedBox(width: Gap.md),
                 Expanded(
                   child: Column(
@@ -149,7 +149,7 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: Gap.page),
             child: SectionTitle(
               'Featured deals',
-              trailing: const Pill('Hot Bids', icon: Icons.local_fire_department, bg: AppColors.bidContainer, fg: AppColors.onBidContainer),
+              trailing: Pill('Hot Bids', icon: Icons.local_fire_department, bg: AppColors.bidContainer, fg: AppColors.onBidContainer),
             ),
           ),
           const SizedBox(height: Gap.sm),
@@ -251,8 +251,8 @@ class _SearchBar extends StatelessWidget {
               Container(
                 width: 36,
                 height: 36,
-                decoration: const BoxDecoration(color: AppColors.secondaryContainer, shape: BoxShape.circle),
-                child: const Icon(Icons.tune, size: 18, color: AppColors.primary),
+                decoration: BoxDecoration(color: AppColors.secondaryContainer, shape: BoxShape.circle),
+                child: Icon(Icons.tune, size: 18, color: AppColors.primary),
               ),
             ],
           ),

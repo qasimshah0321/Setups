@@ -45,7 +45,16 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const TopBar(),
+            TopBar(
+              // Reached straight from onboarding there is nothing to pop, so go back to it.
+              onLeading: () => Navigator.canPop(context)
+                  ? Navigator.pop(context)
+                  : Navigator.pushReplacementNamed(context, Routes.onboarding),
+              trailing: TextButton(
+                onPressed: () => Navigator.pushReplacementNamed(context, Routes.signIn),
+                child: Text('Sign In', style: AppText.labelLg.copyWith(color: AppColors.primary)),
+              ),
+            ),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(Gap.page),
@@ -65,7 +74,7 @@ class _AccountTypeScreenState extends State<AccountTypeScreen> {
               ),
             ),
             BottomActionBar(
-              child: PrimaryButton('Get Started', onPressed: () => Navigator.pushNamed(context, Routes.verifyOtp)),
+              child: PrimaryButton('Get Started', onPressed: () => Navigator.pushNamed(context, Routes.register)),
             ),
           ],
         ),

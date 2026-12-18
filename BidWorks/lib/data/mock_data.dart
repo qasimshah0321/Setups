@@ -277,7 +277,7 @@ class Bid {
 }
 
 class ChatPreview {
-  const ChatPreview({
+  ChatPreview({
     required this.name,
     required this.initials,
     required this.message,
@@ -286,8 +286,8 @@ class ChatPreview {
     this.avatar,
     this.online = false,
     this.read = false,
-    this.color = AppColors.secondaryContainer,
-  });
+    Color? color,
+  }) : color = color ?? AppColors.secondaryContainer;
   final String name;
   final String initials;
   final String message;
@@ -335,7 +335,8 @@ abstract final class ActivityData {
     Bid(MockData.macbook, 'MacBook Pro 14" M3 Pro', 'Withdrawn Dec 06, 2026', Status.withdrawn, 1400),
   ];
 
-  static const chats = [
+  // Getters (not const) so tinted colours follow the active colour scheme.
+  static List<ChatPreview> get chats => [
     ChatPreview(
       name: 'Marcus Chen',
       initials: 'MC',
@@ -369,8 +370,8 @@ abstract final class ActivityData {
     ),
   ];
 
-  static const notificationsToday = [
-    AppNotification(Icons.gavel, AppColors.secondaryContainer, AppColors.primary, 'New bid received',
+  static List<AppNotification> get notificationsToday => [
+    AppNotification(Icons.gavel, AppColors.bidContainer, AppColors.bidText, 'New bid received',
         r'Marcus Chen bid $3,500 on 2022 Vespa Primavera 150.', '12m ago',
         unread: true),
     AppNotification(Icons.verified_user_outlined, AppColors.successContainer, AppColors.success,
@@ -386,7 +387,7 @@ abstract final class ActivityData {
         'Dec 11, 2026'),
   ];
 
-  static const reviews = [
+  static List<Review> get reviews => [
     Review('Marcus Chen', 'MC', 'Dec 12, 2026', 5.0,
         'Super smooth handover! The camera was spotless, and Elena included the original box and extra battery.',
         AppColors.secondaryContainer),

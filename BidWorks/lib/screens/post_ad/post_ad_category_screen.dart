@@ -65,7 +65,7 @@ class _PostAdCategoryScreenState extends State<PostAdCategoryScreen> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(99),
-                        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                        borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                       ),
                     ),
                   ),
@@ -177,7 +177,7 @@ class _PostAdCategoryScreenState extends State<PostAdCategoryScreen> {
                               ),
                             ),
                           ),
-                          if (_selected == s) const Icon(Icons.check_circle, size: 18, color: AppColors.primary),
+                          if (_selected == s) Icon(Icons.check_circle, size: 18, color: AppColors.primary),
                         ],
                       ),
                     ),

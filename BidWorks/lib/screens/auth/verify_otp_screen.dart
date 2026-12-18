@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../app/routes.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
@@ -57,7 +56,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const StepHeader(step: 1, total: 5, showBar: false),
+            const StepHeader(step: 2, total: 5, showBar: false),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(Gap.page),
@@ -128,7 +127,8 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
               ),
             ),
             BottomActionBar(
-              child: PrimaryButton('Verify & Continue', onPressed: () => Navigator.pushNamed(context, Routes.register)),
+              // Opened from the register form, which continues at step 3 once this returns true.
+              child: PrimaryButton('Verify & Continue', onPressed: () => Navigator.pop(context, true)),
             ),
           ],
         ),
@@ -137,17 +137,32 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   }
 
   Widget _otpBox(int i) {
+    // Stitch: 48px tall, 8px corners, large tabular digits, 2px brand border on focus.
+    OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(Radii.sm),
+          borderSide: BorderSide(color: c, width: w),
+        );
     return SizedBox(
-      height: 48,
+      height: 52,
       child: TextField(
         controller: _controllers[i],
         focusNode: _nodes[i],
         textAlign: TextAlign.center,
+        textAlignVertical: TextAlignVertical.center,
+        expands: true,
+        maxLines: null,
         keyboardType: TextInputType.number,
         maxLength: 1,
-        style: AppText.headlineSm,
+        style: AppText.price(22).copyWith(color: AppColors.onSurface),
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        decoration: const InputDecoration(counterText: '', contentPadding: EdgeInsets.zero),
+        decoration: InputDecoration(
+          counterText: '',
+          filled: true,
+          fillColor: AppColors.surfaceLowest,
+          contentPadding: EdgeInsets.zero,
+          enabledBorder: border(AppColors.outlineVariant),
+          focusedBorder: border(AppColors.primary, 2),
+        ),
         onChanged: (v) {
           if (v.isNotEmpty && i < 5) _nodes[i + 1].requestFocus();
           if (v.isEmpty && i > 0) _nodes[i - 1].requestFocus();

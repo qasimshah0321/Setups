@@ -49,7 +49,7 @@ class CheckoutScreen extends StatelessWidget {
                         Row(
                           children: [
                             Expanded(child: Text('Payment card', style: AppText.headlineSm)),
-                            const Icon(Icons.credit_card, color: AppColors.primary),
+                            Icon(Icons.credit_card, color: AppColors.primary),
                           ],
                         ),
                         const SizedBox(height: Gap.lg),
@@ -82,7 +82,7 @@ class CheckoutScreen extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.lock_outline, color: AppColors.primary),
+                        Icon(Icons.lock_outline, color: AppColors.primary),
                         const SizedBox(width: Gap.md),
                         Expanded(
                           child: Text(

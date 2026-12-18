@@ -58,7 +58,7 @@ class PaymentSuccessScreen extends StatelessWidget {
                               InfoRow(
                                 'Escrow status',
                                 '',
-                                valueWidget: const Pill(
+                                valueWidget: Pill(
                                   'Held Securely',
                                   bg: AppColors.successContainer,
                                   fg: AppColors.onSuccessContainer,

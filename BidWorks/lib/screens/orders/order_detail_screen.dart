@@ -59,7 +59,7 @@ class OrderDetailScreen extends StatelessWidget {
                     onTap: () => Navigator.pushNamed(context, Routes.reviews),
                     child: Row(
                       children: [
-                        const Avatar(url: Img.avatar, size: 44),
+                        Avatar(url: Img.avatar, size: 44),
                         const SizedBox(width: Gap.md),
                         Expanded(
                           child: Column(

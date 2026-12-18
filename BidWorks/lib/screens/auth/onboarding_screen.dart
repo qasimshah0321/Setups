@@ -35,7 +35,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ),
   ];
 
-  void _finish() => Navigator.pushReplacementNamed(context, Routes.signIn);
+  /// New users continue into sign-up (account type, then OTP), as in the Stitch flow.
+  /// Returning users can switch to Sign In from the account type screen.
+  void _finish() => Navigator.pushReplacementNamed(context, Routes.accountType);
 
   void _next() {
     if (_page == _slides.length - 1) return _finish();

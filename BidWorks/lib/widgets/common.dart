@@ -51,7 +51,9 @@ class AppImage extends StatelessWidget {
 
 /// Round avatar: photo if [url] is given, otherwise initials.
 class Avatar extends StatelessWidget {
-  const Avatar({super.key, this.url, this.initials = '', this.size = 44, this.color = AppColors.secondaryContainer});
+  // Not const: the default colour follows the active colour scheme.
+  Avatar({super.key, this.url, this.initials = '', this.size = 44, Color? color})
+      : color = color ?? AppColors.secondaryContainer;
 
   final String? url;
   final String initials;
@@ -80,12 +82,15 @@ class Avatar extends StatelessWidget {
 }
 
 class PrimaryButton extends StatelessWidget {
-  const PrimaryButton(this.label, {super.key, this.onPressed, this.icon, this.color = AppColors.primary});
+  // Not const: the default colour follows the active colour scheme.
+  PrimaryButton(this.label, {super.key, this.onPressed, this.icon, Color? color, this.foreground = AppColors.onPrimary})
+      : color = color ?? AppColors.primary;
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
   final Color color;
+  final Color foreground;
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +101,7 @@ class PrimaryButton extends StatelessWidget {
         onPressed: onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: color,
-          foregroundColor: AppColors.onPrimary,
+          foregroundColor: foreground,
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
           textStyle: AppText.labelLg.copyWith(fontSize: 15),
@@ -318,7 +323,10 @@ class SurfaceCard extends StatelessWidget {
 
 /// Small rounded label, e.g. status chips and tags.
 class Pill extends StatelessWidget {
-  const Pill(this.text, {super.key, this.bg = AppColors.secondaryContainer, this.fg = AppColors.onSecondaryContainer, this.icon});
+  // Not const: the default colours follow the active colour scheme.
+  Pill(this.text, {super.key, Color? bg, Color? fg, this.icon})
+      : bg = bg ?? AppColors.secondaryContainer,
+        fg = fg ?? AppColors.onSecondaryContainer;
 
   Pill.status(Status s, {Key? key}) : this(s.label, key: key, bg: s.bg, fg: s.fg);
 

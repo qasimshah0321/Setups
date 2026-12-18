@@ -63,7 +63,7 @@ class PostAdReviewScreen extends StatelessWidget {
                             fit: StackFit.expand,
                             children: [
                               const AppImage(Img.vespa),
-                              const Positioned(
+                              Positioned(
                                 top: Gap.md,
                                 left: Gap.md,
                                 child: Pill('Accepting Bids', icon: Icons.gavel, bg: AppColors.bidContainer, fg: AppColors.onBidContainer),

@@ -61,7 +61,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   for (final l in list)
                     ListTile(
                       title: Text(l, style: AppText.bodyMd),
-                      trailing: l == current ? const Icon(Icons.check, color: AppColors.primary) : null,
+                      trailing: l == current ? Icon(Icons.check, color: AppColors.primary) : null,
                       onTap: () => Navigator.pop(ctx, l),
                     ),
                 ],
@@ -152,7 +152,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           children: [
                             Stack(
                               children: [
-                                const Avatar(url: Img.avatar, size: 64),
+                                Avatar(url: Img.avatar, size: 64),
                                 Positioned(
                                   right: 0,
                                   bottom: 0,

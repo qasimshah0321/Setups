@@ -30,7 +30,7 @@ class _PostAdDetailsScreenState extends State<PostAdDetailsScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(Gap.page),
                 children: [
-                  const Align(
+                  Align(
                     alignment: Alignment.centerLeft,
                     child: Pill('Vehicles › Motorcycles & Scooters', fg: AppColors.primary),
                   ),
@@ -107,7 +107,7 @@ class _PostAdDetailsScreenState extends State<PostAdDetailsScreen> {
                           color: AppColors.secondaryContainer,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(Radii.base),
-                            side: const BorderSide(color: AppColors.primary),
+                            side: BorderSide(color: AppColors.primary),
                           ),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(Radii.base),
@@ -115,7 +115,7 @@ class _PostAdDetailsScreenState extends State<PostAdDetailsScreen> {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Icon(Icons.add_a_photo_outlined, color: AppColors.primary),
+                                Icon(Icons.add_a_photo_outlined, color: AppColors.primary),
                                 const SizedBox(height: Gap.xs),
                                 Text('Click to upload', style: AppText.labelSm.copyWith(color: AppColors.primary)),
                               ],
@@ -166,7 +166,7 @@ class _PostAdDetailsScreenState extends State<PostAdDetailsScreen> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.lightbulb_outline, color: AppColors.primary),
+                        Icon(Icons.lightbulb_outline, color: AppColors.primary),
                         const SizedBox(width: Gap.md),
                         Expanded(
                           child: Column(

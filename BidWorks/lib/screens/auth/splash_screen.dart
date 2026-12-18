@@ -16,7 +16,7 @@ class SplashScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: AppColors.primary,
         body: DecoratedBox(
-          decoration: const BoxDecoration(gradient: AppColors.brandGradient),
+          decoration: BoxDecoration(gradient: AppColors.brandGradient),
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(Gap.xl),

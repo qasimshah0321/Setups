@@ -126,7 +126,7 @@ class BidCount extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fixed = listing.isFixed;
-    final color = fixed ? AppColors.onSurfaceVariant : AppColors.bid;
+    final color = fixed ? AppColors.onSurfaceVariant : AppColors.bidText;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -144,5 +144,5 @@ class YourListingTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      const Pill('Your listing', icon: Icons.person_outline, bg: AppColors.inverseSurface, fg: AppColors.inverseOnSurface);
+      Pill('Your listing', icon: Icons.person_outline, bg: AppColors.inverseSurface, fg: AppColors.inverseOnSurface);
 }

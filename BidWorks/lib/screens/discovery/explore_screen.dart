@@ -58,7 +58,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ListTile(
                 leading: Icon(icon, color: AppColors.primary),
                 title: Text(name, style: AppText.labelLg),
-                trailing: _category == name ? const Icon(Icons.check, color: AppColors.primary) : null,
+                trailing: _category == name ? Icon(Icons.check, color: AppColors.primary) : null,
                 onTap: () => Navigator.pop(ctx, name),
               ),
           ],
@@ -126,7 +126,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(99),
-                  borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                  borderSide: BorderSide(color: AppColors.primary, width: 1.5),
                 ),
               ),
             ),
