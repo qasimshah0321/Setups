@@ -12,11 +12,11 @@ Version **0.16.2** · Windows 10 or later (x64)
 | Package | Size | Best for |
 |---|---|---|
 | [SnapLain-Setup-0.16.2.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.16.2.exe) | ~53 MB | Most people. Installs for the current user without an admin prompt. The .NET 10 runtime is included, so nothing else is downloaded. |
-| [SnapLain-0.15.0-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0-x64.msi) | ~57 MB | **Older version (0.15.0).** Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users. |
+| [SnapLain-0.16.2-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.16.2-x64.msi) | ~60 MB | Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users and replaces an older MSI. Doesn't update itself: install a newer MSI to update. |
 
 SHA-256:
 - `SnapLain-Setup-0.16.2.exe`: `19AF9ED56FBA0C1B081CEE08BFC9CF1DB17BDC8B4B216EA8C62D55DD6D691F86`
-- `SnapLain-0.15.0-x64.msi`: `6ABB1D78BC8AF9B40053C7334D73561CEA663876BE57E7026EAB1EE19C57D3EE`
+- `SnapLain-0.16.2-x64.msi`: `A3AF9865B4D7EE1FC884A6B8AE63FD521BD31BF1F1E178B7CCA6A090113B80A7`
 
 > Previously called **Pixora** / **SnapIT**. Old `.pixora` and `.snapit` projects still open, and older captures stay in your history.
 
