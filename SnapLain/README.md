@@ -5,20 +5,25 @@ Grab a region, a window, a whole scrolling page or the full screen, mark it up, 
 and webcam, then trim, speed up, crop and caption the video and share it, all
 from one small app that lives in the system tray.
 
-Version **0.16.1** · Windows 10 or later (x64)
+Version **0.16.2** · Windows 10 or later (x64)
 
 ## Download
 
 | Package | Size | Best for |
 |---|---|---|
-| [SnapLain-Setup-0.16.1.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.16.1.exe) | ~53 MB | Most people. Installs for the current user without an admin prompt. The .NET 10 runtime is included, so nothing else is downloaded. |
+| [SnapLain-Setup-0.16.2.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.16.2.exe) | ~53 MB | Most people. Installs for the current user without an admin prompt. The .NET 10 runtime is included, so nothing else is downloaded. |
 | [SnapLain-0.15.0-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0-x64.msi) | ~57 MB | **Older version (0.15.0).** Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users. |
 
 SHA-256:
-- `SnapLain-Setup-0.16.1.exe`: `42F4C677077962C16EFFD73A2B4B1D594C8DC7ACC1E2A668CE277B9500811CEC`
+- `SnapLain-Setup-0.16.2.exe`: `19AF9ED56FBA0C1B081CEE08BFC9CF1DB17BDC8B4B216EA8C62D55DD6D691F86`
 - `SnapLain-0.15.0-x64.msi`: `6ABB1D78BC8AF9B40053C7334D73561CEA663876BE57E7026EAB1EE19C57D3EE`
 
 > Previously called **Pixora** / **SnapIT**. Old `.pixora` and `.snapit` projects still open, and older captures stay in your history.
+
+### What's new in 0.16.2
+- **See your version**: it's shown beside the SnapLain name, in Settings under About, and when you point at the tray icon.
+- **Security fix**: "Show in folder" and "Open folder" now always open Windows' own File Explorer. Before, a program
+  named `explorer.exe` in the folder SnapLain was running from could have opened instead. Updating is recommended.
 
 ### What's new in 0.16.1
 - **Easier to read**: hint text, buttons, icons, links and input boxes stand out better on the dark theme.
