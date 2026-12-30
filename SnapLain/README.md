@@ -5,20 +5,24 @@ Grab a region, a window, a whole scrolling page or the full screen, mark it up, 
 and webcam, then trim, speed up, crop and caption the video and share it, all
 from one small app that lives in the system tray.
 
-Version **0.16.2** · Windows 10 or later (x64)
+Version **0.16.3** · Windows 10 or later (x64)
 
 ## Download
 
 | Package | Size | Best for |
 |---|---|---|
-| [SnapLain-Setup-0.16.2.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.16.2.exe) | ~53 MB | Most people. Installs for the current user without an admin prompt. The .NET 10 runtime is included, so nothing else is downloaded. |
-| [SnapLain-0.16.2-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.16.2-x64.msi) | ~60 MB | Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users and replaces an older MSI. Doesn't update itself: install a newer MSI to update. |
+| [SnapLain-Setup-0.16.3.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.16.3.exe) | ~53 MB | Most people. Installs for the current user without an admin prompt. The .NET 10 runtime is included, so nothing else is downloaded. |
+| [SnapLain-0.16.3-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.16.3-x64.msi) | ~60 MB | Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users and replaces an older MSI. Doesn't update itself: install a newer MSI to update. |
 
 SHA-256:
-- `SnapLain-Setup-0.16.2.exe`: `19AF9ED56FBA0C1B081CEE08BFC9CF1DB17BDC8B4B216EA8C62D55DD6D691F86`
-- `SnapLain-0.16.2-x64.msi`: `A3AF9865B4D7EE1FC884A6B8AE63FD521BD31BF1F1E178B7CCA6A090113B80A7`
+- `SnapLain-Setup-0.16.3.exe`: `322E16E5E2BC6F9C2C344139D3C0C12DF548F23C336F48AFF187B729FFC000E6`
+- `SnapLain-0.16.3-x64.msi`: `58B48BBD4DBF1B00446C564323594D8D7261587426E11E7D098D6BA4ABB4E34D`
 
 > Previously called **Pixora** / **SnapIT**. Old `.pixora` and `.snapit` projects still open, and older captures stay in your history.
+
+### What's new in 0.16.3
+- **Magnifier**: it stays beside the pointer while you choose an area, instead of jumping about.
+- **Record bar**: it stays beside the area when you choose a different one. Before, it could end up off the screen.
 
 ### What's new in 0.16.2
 - **See your version**: it's shown beside the SnapLain name, in Settings under About, and when you point at the tray icon.
