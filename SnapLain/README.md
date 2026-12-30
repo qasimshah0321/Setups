@@ -1,24 +1,35 @@
 # SnapLain for Windows
 
-**SnapLain** is a Windows screen-capture, screen-recording, video-editing, annotation and meeting tool.
+**SnapLain** is a Windows screen-capture, screen-recording, video-editing, and annotation tool.
 Grab a region, a window, a whole scrolling page or the full screen, mark it up, record your screen with your voice
-and webcam, then trim, speed up, crop and caption the video and share it, or start a live meeting with a link, all
+and webcam, then trim, speed up, crop and caption the video and share it, all
 from one small app that lives in the system tray.
 
-Version **0.15.0** · Windows 10 or later (x64)
+Version **0.16.0** · Windows 10 or later (x64)
 
 ## Download
 
 | Package | Size | Best for |
 |---|---|---|
-| [SnapLain-Setup-0.15.0.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.15.0.exe) | ~51 MB | Most people. Installs for the current user without an admin prompt. The .NET 8 runtime is included, so nothing else is downloaded. |
-| [SnapLain-0.15.0-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0-x64.msi) | ~57 MB | Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users. |
+| [SnapLain-Setup-0.16.0.exe](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-Setup-0.16.0.exe) | ~53 MB | Most people. Installs for the current user without an admin prompt. The .NET 10 runtime is included, so nothing else is downloaded. |
+| [SnapLain-0.15.0-x64.msi](https://github.com/qasimshah0321/Setups/raw/main/SnapLain/SnapLain-0.15.0-x64.msi) | ~57 MB | **Older version (0.15.0).** Offline installs and IT deployment. Self-contained (.NET runtime included), installs for all users. |
 
 SHA-256:
-- `SnapLain-Setup-0.15.0.exe`: `8BF8CBCCB7E8B7A2C6FC7817E5F16782E2F807324B85CA573B8A561C51738A04`
+- `SnapLain-Setup-0.16.0.exe`: `F84470EC9C9E8EBAA572EBAC5D77DC464F20D36EB819D767B9561BA51C3D4F10`
 - `SnapLain-0.15.0-x64.msi`: `6ABB1D78BC8AF9B40053C7334D73561CEA663876BE57E7026EAB1EE19C57D3EE`
 
 > Previously called **Pixora** / **SnapIT**. Old `.pixora` and `.snapit` projects still open, and older captures stay in your history.
+
+### What's new in 0.16.0
+- **Safer updates**: SnapLain only installs updates signed by its author, and checks every download before running it.
+- **.NET 10**: ships the current, supported .NET runtime.
+- **Damaged project files** show an error instead of closing the app.
+- **Privacy**: shared screenshots are removed from the temporary folder after a day, AltGr characters stay out of
+  recordings, and saving a project with pixelated areas reminds you that the original picture is kept in it.
+- **Meetings** are hidden in this version.
+
+**Updating from 0.15.0 or earlier:** download and run the new setup once. Those versions can't find updates by
+themselves; from 0.16.0 on, SnapLain tells you when a new version is out.
 
 ### What's new in 0.15.0
 - **Capture the same area again** with one click, for before/after shots (or press **R** while choosing an area).
@@ -265,6 +276,8 @@ correct it. Exporting also saves them beside the video as a subtitles file (`.sr
 
 ### Meetings
 
+> Hidden in 0.16.0. This section is for 0.15.0.
+
 ![The Meeting menu](screenshots/meeting-menu.png)
 
 Meetings run on **Daily (daily.co)** with your own free account. Once, sign up at dashboard.daily.co, copy your API
@@ -314,4 +327,4 @@ with Windows**, and the daily **update check**.
 
 ## Requirements
 - Windows 10 or Windows 11, 64-bit
-- Nothing else: the .NET 8 runtime is included in every package
+- Nothing else: the .NET runtime is included in every package
