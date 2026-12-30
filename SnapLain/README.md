@@ -42,7 +42,6 @@ SHA-256:
 - **Damaged project files** show an error instead of closing the app.
 - **Privacy**: shared screenshots are removed from the temporary folder after a day, AltGr characters stay out of
   recordings, and saving a project with pixelated areas reminds you that the original picture is kept in it.
-- **Meetings** are hidden in this version.
 
 **Updating from 0.15.0 or earlier:** download and run the new setup once. Those versions can't find updates by
 themselves; from 0.16.0 on, SnapLain tells you when a new version is out.
@@ -53,7 +52,6 @@ themselves; from 0.16.0 on, SnapLain tells you when a new version is out.
 - **Show keyboard shortcuts** in recordings, for tutorials. Only shortcuts show, never plain typing.
 - **Camera-only** and **sound-only** recordings (sound saves an `.m4a`).
 - Video editor: **speed up** slow parts 2×, 4× or 8×; **crop** the picture and export at **1080p, 720p or 480p**; **Remove silences** cuts every long pause.
-- Meetings: a **personal meeting link** that stays the same, and **Schedule a meeting…** makes a calendar invitation.
 
 ### Install
 1. Download one of the packages above.
@@ -79,8 +77,6 @@ Uninstall from **Settings › Apps**. Your captures and settings are kept.
 - [Speed up slow parts and remove silences](#speed-up-slow-parts-and-remove-silences)
 - [Crop and resize a video](#crop-and-resize-a-video)
 - [Add captions](#add-captions)
-- [Meetings](#meetings)
-- [Schedule a meeting](#schedule-a-meeting)
 - [Settings](#settings)
 
 ### The main window
@@ -290,31 +286,6 @@ Press **Add captions**. SnapLain writes down what's said with Windows' own speec
 leaves the PC) and adds short timed captions along the bottom, on their own lane of the timeline. Click one to
 correct it. Exporting also saves them beside the video as a subtitles file (`.srt`).
 
-### Meetings
-
-> Hidden in 0.16.0. This section is for 0.15.0.
-
-![The Meeting menu](screenshots/meeting-menu.png)
-
-Meetings run on **Daily (daily.co)** with your own free account. Once, sign up at dashboard.daily.co, copy your API
-key and paste it in **Settings › Meetings**. People you invite need no account: they join from any browser.
-
-- **Meeting › Start a meeting** makes a room and copies its **invite link**: paste it to anyone.
-- **Start my personal meeting** opens your own room, with the **same link every time**, for an email signature
-  or "call me".
-- **Join with a link…** joins a meeting someone sent you.
-- In the meeting: cameras, **screen sharing**, **chat** and **record** (saved to your PC). With **People ask to
-  join** on, you let each person in from a waiting room; the host can also **mute everyone** and **lock** it.
-
-### Schedule a meeting
-
-![Schedule a meeting](screenshots/schedule.png)
-
-1. **Meeting › Schedule a meeting…**
-2. Give it a title, and pick the **day**, the **time** and how **long**.
-3. **Make invitation** creates a calendar invitation with your personal link, opens it in your calendar app to send,
-   and copies its text to paste in a chat. At the time, start your personal meeting.
-
 ### Settings
 
 Open the **Settings** tab in the main window.
@@ -328,11 +299,6 @@ Open the **Settings** tab in the main window.
 
 **After a capture**: open the editor each time, or skip it and **copy**, **just keep** or **pin** the screenshot.
 **Delayed capture** sets how long **In 3 s** waits.
-
-![Meeting settings](screenshots/settings-meetings.png)
-
-**Meetings**: your Daily API key (kept encrypted on the PC), your **personal meeting link** (**Copy** or **New
-link**), and **People ask to join**.
 
 ![Keyboard shortcut settings](screenshots/settings-shortcuts.png)
 
